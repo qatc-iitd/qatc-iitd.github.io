@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { day, mon, iso, eventHref, shortWhen } from "../lib/site";
+
+interface Props { events: CollectionEntry<"events">[]; empty?: string; compact?: boolean }
+const { events, empty = "No events listed yet.", compact = false } = Astro.props;
+---
+{events.length === 0 ? (
+  <p class="empty">{empty}</p>
+) : (
+  <ul class:list={["listing", { compact }]}>
+    {events.map((e) => (
+      <li>
+        <a href={eventHref(e)}>
+          <time class="date" datetime={iso(e.data.date)}><b>{day(e.data.date)}</b><span class="sc">{mon(e.data.date)}</span></time>
+          <span><span class="t u">{e.data.title}</span><span class="k sc">{e.data.kind}{e.data.endDate && ` · ${shortWhen(e)}`}</span></span>
+          <span class="v">{e.data.venue}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .compact a { padding-block: var(--space-2); grid-template-columns: 6.5rem minmax(0, 1fr) auto; }
+  .compact .date b { font-size: 1.75rem; }
+  .compact .t { font-size: 1.25rem; }
+  @media (max-width: 900px) {
+    .compact a { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  }
+</style>

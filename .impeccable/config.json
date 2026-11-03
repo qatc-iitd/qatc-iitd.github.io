@@ -1,0 +1,134 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "directions/1-journal.html"
+        ],
+        "createdAt": "2026-10-24T22:56:10.397Z",
+        "reason": "Claude verified computed styles: strap 12px, sections 104px, list rows 40px, event links 24px inset; static read missed them"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "directions/2-notebook.html"
+        ],
+        "createdAt": "2026-10-24T22:56:10.570Z",
+        "reason": "Claude verified: definition rows carry 24px block padding against their rules"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "directions/3-community.html"
+        ],
+        "createdAt": "2026-10-24T22:56:10.737Z",
+        "reason": "Claude verified: placeholder labels are absolutely positioned 14px inside each photo placeholder"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "directions/1-journal.html"
+        ],
+        "createdAt": "2026-10-24T22:56:10.901Z",
+        "reason": "Claude verified computed sizes: h1 76-96px, h2 35-44px, h3 28-36px, body 18px; clamp() not evaluated statically"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "directions/1-journal.html"
+        ],
+        "createdAt": "2026-10-24T22:56:11.075Z",
+        "reason": "Tracking applies only to short small-caps masthead labels echoing the logo lockup, not running text"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "directions/2-notebook.html"
+        ],
+        "createdAt": "2026-10-24T22:56:11.249Z",
+        "reason": "Graph-paper grid is the brief's specified lab-notebook direction (precise grids)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "directions/3-community.html"
+        ],
+        "createdAt": "2026-10-24T22:56:11.495Z",
+        "reason": "Hatch fill deliberately marks photo placeholders the brief asked to be clearly marked; replaced by real photos"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "directions/1-journal.html"
+        ],
+        "createdAt": "2026-10-25T19:29:28.824Z",
+        "reason": "Claude: pre-build direction sketches that explored alternative type systems before Direction 1 was chosen; archived reference, not part of the shipped site in src/"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "directions/2-notebook.html"
+        ],
+        "createdAt": "2026-10-25T19:29:29.074Z",
+        "reason": "Claude: pre-build direction sketches that explored alternative type systems before Direction 1 was chosen; archived reference, not part of the shipped site in src/"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "directions/3-community.html"
+        ],
+        "createdAt": "2026-10-25T19:29:29.343Z",
+        "reason": "Claude: pre-build direction sketches that explored alternative type systems before Direction 1 was chosen; archived reference, not part of the shipped site in src/"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "directions/4-line.html"
+        ],
+        "createdAt": "2026-10-25T19:29:29.608Z",
+        "reason": "Claude: pre-build direction sketches that explored alternative type systems before Direction 1 was chosen; archived reference, not part of the shipped site in src/"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "directions/index.html"
+        ],
+        "createdAt": "2026-10-25T19:29:29.876Z",
+        "reason": "Claude: pre-build direction sketches that explored alternative type systems before Direction 1 was chosen; archived reference, not part of the shipped site in src/"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "scripts/og-card/card.html"
+        ],
+        "createdAt": "2026-10-26T00:43:17.041Z",
+        "reason": "Claude: tracking applies only to short small-caps labels, same as the site's .sc; file is the 1200x630 share-card render source"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "scripts/og-card/card.html"
+        ],
+        "createdAt": "2026-10-26T00:43:17.234Z",
+        "reason": "Claude: fixed 1200x630 canvas rendered to PNG for link previews; sizes are scaled for the image, not site UI"
+      }
+    ]
+  }
+}

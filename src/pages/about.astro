@@ -1,0 +1,138 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import RibbonField from "../components/RibbonField.astro";
+import { site, real } from "../lib/site";
+const joinUrl = real(site.joinUrl);
+
+const activities = (await getCollection("activities")).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(activities.map(async (a) => ({ a, Content: (await render(a)).Content })));
+
+// The fields QATC covers (from the club's formation proposal, October 2026).
+const domains = [
+  { t: "Mathematical foundations", d: "Probability, stochastic calculus (Brownian motion, Itô's lemma), statistical inference, time series and optimisation." },
+  { t: "Derivatives and instruments", d: "Options pricing and the Greeks, futures, forwards and swaps, fixed income, and volatility." },
+  { t: "Trading strategies", d: "Statistical arbitrage, momentum and trend-following, market making, factor investing and alternative data." },
+  { t: "Research methodology", d: "Finding signals, backtesting without fooling yourself (overfitting, look-ahead bias), and building portfolios." },
+  { t: "Machine learning for markets", d: "Supervised and unsupervised learning on financial data, reinforcement learning for execution, NLP on financial text." },
+  { t: "Algorithmic trading systems", d: "Execution algorithms, market microstructure and order books, backtesting engines, and deploying strategies." },
+  { t: "Quant problem solving", d: "The probability puzzles, mental maths and combinatorics that quant interviews are built around." },
+];
+---
+<Base title="About" description="QATC is a student-led club at IIT Delhi for quantitative finance and algorithmic trading, founded in 2026.">
+  <div class="band">
+  <RibbonField variant="band" />
+  <div class="wrap">
+    <header class="page-head grid">
+      <h1 class="display-l">About QATC</h1>
+      <p class="standfirst">A student-led club at IIT Delhi for quantitative finance and algorithmic trading, founded in 2026. Open to every department, year and programme, with no finance background needed.</p>
+    </header>
+  </div>
+  </div>
+
+  <section class="block" aria-labelledby="who">
+    <div class="wrap grid">
+      <h2 id="who" class="hang display-m">Who we are</h2>
+      <div class="text prose">
+        <p>Quantitative finance sits where probability, statistics, optimisation and programming meet live markets. IIT Delhi students already study these subjects in depth. What has been missing is one place to apply them to trading-strategy design and market microstructure, the way quant and trading firms practise it.</p>
+        <p>QATC is that place. We give students structured exposure to quant finance and algorithmic trading, teach its theory and practice through sessions and workshops, and keep shared syllabi, problem sets and resources, so knowledge carries over from one batch to the next instead of starting from scratch every year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="community">
+    <div class="wrap grid">
+      <h2 id="community" class="hang display-m">The community</h2>
+      <div class="text wide">
+        <p class="claim">IIT Delhi has the most active quant community of any college in India, by a wide margin.</p>
+        <table class="evidence">
+          <caption class="visually-hidden">Turnout and results behind the claim</caption>
+          <thead><tr><th scope="col" class="sc">Event</th><th scope="col" class="sc">IIT Delhi</th><th scope="col" class="sc">Context</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Breaking Into Quant, Oct 2026</th><td>100+ attended</td><td class="muted">Open only to students graduating in 2029 or later</td></tr>
+            <tr><th scope="row">Global Market Making Games qualifier, Oct 2026</th><td>150+ played</td><td class="muted">One sitting, everyone at once</td></tr>
+            <tr><th scope="row">QuantStorm 2026</th><td>9 of 39 finalists</td><td class="muted">The most of any institute; rank 1 in both rounds, and won outright</td></tr>
+            <tr><th scope="row">IICPC Global Quantfest 2026</th><td>812 offline registrations</td><td class="muted">The highest turnout of any university, and 144 regional qualifiers, more than any other institute</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="study">
+    <div class="wrap grid">
+      <h2 id="study" class="hang display-m">What we study</h2>
+      <ul class="text domains">
+        {domains.map((x) => <li><h3>{x.t}</h3><p class="muted">{x.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="what">
+    <div class="wrap grid">
+      <h2 id="what" class="hang display-m">What we do</h2>
+      <div class="text acts">
+        {rendered.map(({ a, Content }) => (
+          <article id={a.id} class="act">
+            <h3 class="display-s">{a.data.title}</h3>
+            <p class="sum">{a.data.summary}</p>
+            <div class="prose muted"><Content /></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block closing" id="join" aria-labelledby="jn">
+    <div class="wrap grid">
+      <h2 id="jn" class="hang display-m">How to join</h2>
+      <div class="text prose">
+        <p>QATC is open to students from every department and programme at IIT Delhi. You don't need any background in finance: curiosity and consistency matter more.</p>
+        <p>Most events are open to all. The Research Team recruits through a short form followed by an interview for shortlisted candidates; new rounds are announced on our Instagram.</p>
+        <p class="first">The easiest first step is to come to an event.</p>
+        <div class="actions">
+          <a class="btn" href="/events/">See upcoming events</a>
+          {joinUrl && <a class="btn ghost" href={joinUrl}>Join QATC</a>}
+        </div>
+        {!joinUrl && <p class="muted ph-line">Join link placeholder: the form or group link goes here.</p>}
+      </div>
+      <aside class="note">Questions? Write to <a class="u on" href={`mailto:${site.email}`}>{site.email}</a>{real(site.instagram) && <>, or follow <a class="u on" href={site.instagram}>@qatc.iitd</a></>}.</aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .text { grid-column: 5 / 10; }
+  .note { grid-column: 10 / 13; font-size: 1rem; line-height: 1.5; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: var(--space-2); align-self: start; }
+  .wide { grid-column: 5 / 13; }
+  .claim { font-size: 1.375rem; line-height: 1.4; max-width: 34ch; margin-bottom: var(--space-4); }
+  /* A results table, set like one in a paper: small-caps head, hairline rows. */
+  .evidence { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+  .evidence thead th { text-align: left; color: var(--ink-2); font-weight: 400; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); }
+  .evidence tbody th, .evidence td { text-align: left; vertical-align: baseline; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+  .evidence tbody th { font-weight: 400; width: 38%; }
+  .evidence td:nth-child(2) { font: 400 1.375rem/1.2 var(--display); white-space: nowrap; width: 24%; }
+  .evidence td:last-child { padding-right: 0; font-size: 1rem; }
+  .domains { border-top: 1px solid var(--rule-strong); grid-column: 5 / 12; }
+  .domains li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+  .domains h3 { font-size: 1.375rem; line-height: 1.3; font-weight: 400; }
+  .acts { grid-column: 5 / 12; display: grid; gap: var(--space-5); }
+  .act { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--space-4); scroll-margin-top: var(--space-4); }
+  .act h3 { grid-row: span 2; }
+  .sum { font-size: 1.25rem; line-height: 1.4; margin-bottom: var(--space-1); }
+  .first { color: var(--ink); }
+  .actions { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  #join { scroll-margin-top: var(--space-3); }
+  .ph-line { margin-top: var(--space-2); font-size: 1rem; }
+
+  @media (max-width: 900px) {
+    .text, .acts, .note, .domains, .wide { grid-column: 1 / -1; }
+    .evidence thead { display: none; }
+    .evidence tr { display: grid; gap: 2px; padding-block: var(--space-2); border-bottom: 1px solid var(--rule); }
+    .evidence tbody th, .evidence td { border: 0; padding: 0; width: auto; white-space: normal; }
+    .note { margin-top: var(--space-4); }
+    .act, .domains li { grid-template-columns: 1fr; }
+    .domains li { gap: 4px; }
+    .act h3 { grid-row: auto; margin-bottom: var(--space-1); }
+  }
+</style>

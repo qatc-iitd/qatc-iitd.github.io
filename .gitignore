@@ -1,0 +1,16 @@
+# Dependencies and build output (recreated by npm install / npm run build)
+node_modules/
+dist/
+.astro/
+
+# Per-machine settings
+.impeccable/config.local.json
+.claude/settings.local.json
+
+# Review screenshots (recreated during design checks)
+.impeccable/review/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QATC · Direction 1 · Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --ink: #fff;
+    --ink-2: #b9b9b9;
+    --rule: rgba(255, 255, 255, .22);
+    --rule-strong: rgba(255, 255, 255, .7);
+    --green: #4bcb30;
+    --display: "Gloock", "Times New Roman", serif;
+    --text: "Source Serif 4", Georgia, serif;
+    --gutter: clamp(16px, 5vw, 64px);
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px; --space-6: 104px; --space-7: 168px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color-scheme: dark; scrollbar-color: #444 var(--bg); }
+  body { background: var(--bg); color: var(--ink); font: 400 1.125rem/1.55 var(--text); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--green); color: #000; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+  img { display: block; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
+  .sc { font-variant-caps: all-small-caps; letter-spacing: .09em; font-variant-numeric: lining-nums; }
+
+  /* logo crops: the real PNG, cropped by geometry, never redrawn */
+  .crop { position: relative; overflow: hidden; display: block; }
+  .crop img { position: absolute; max-width: none; width: 113.07%; left: -7.07%; }
+  .wm { aspect-ratio: 566 / 266; } .wm img { top: -51.13%; }
+  .lockup { aspect-ratio: 566 / 350; } .lockup img { top: -38.86%; }
+
+  /* underline that grows: the one motion in this direction */
+  .u { text-decoration: none; position: relative; }
+  .u::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(.0001); transform-origin: left; transition: transform 220ms cubic-bezier(.2, .7, .2, 1); }
+  .u:hover::after, .u:focus-visible::after { transform: scaleX(1); }
+  .u.on::after { transform: scaleX(1); }
+
+  /* masthead */
+  .mast { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-4); padding-block: var(--space-3); }
+  .mast .wm { width: 92px; }
+  .mast nav { display: flex; gap: var(--space-4); justify-self: center; }
+  .mast nav a { font-size: 1.0625rem; }
+  .mast .issue { color: var(--ink-2); font-size: 1.0625rem; }
+  /* the strap borrows the logo lockup's grammar: white caps, then green caps on a green rule */
+  .strap { border-top: 1px solid var(--rule-strong); padding-block: 12px; display: flex; align-items: center; gap: 18px; font-size: 1.0625rem; letter-spacing: .16em; }
+  .strap .g { color: var(--green); }
+  .strap .gr { flex: 1; height: 1px; background: var(--green); }
+  .strap .gr.end { flex: 0 0 48px; }
+
+  /* title page */
+  .title { padding-top: var(--space-6); padding-bottom: var(--space-6); align-items: end; }
+  .title h1 { grid-column: 1 / 10; font: 400 clamp(3.25rem, 7.4vw, 6rem)/.98 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+  .title .by { grid-column: 1 / 10; margin-top: var(--space-4); font-size: 1.25rem; color: var(--ink-2); }
+  .abstract { grid-column: 10 / 13; grid-row: 1 / 3; align-self: end; border-top: 1px solid var(--rule-strong); padding-top: var(--space-2); }
+  .abstract h2 { font: 600 1rem/1.3 var(--text); }
+  .abstract p { margin-top: var(--space-1); font-size: 1.375rem; line-height: 1.4; }
+  .actions { margin-top: var(--space-4); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .btn { display: inline-block; background: var(--green); color: #000; text-decoration: none; font: 600 1.0625rem/1 var(--text); padding: 16px 26px 17px; transition: transform 160ms cubic-bezier(.2, .7, .2, 1); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+
+  /* sections */
+  section.block { padding-block: var(--space-6); border-top: 1px solid var(--rule); }
+  .block > .grid > h2 { grid-column: 1 / 4; font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.05 var(--display); }
+  .contents { grid-column: 5 / 13; list-style: none; }
+  .contents li { display: grid; grid-template-columns: 5fr 4fr; gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .contents li:first-child { padding-top: 0; }
+  .contents h3 { font: 400 clamp(1.75rem, 2.6vw, 2.25rem)/1.1 var(--display); }
+  .contents p { color: var(--ink-2); }
+
+  .listing { grid-column: 5 / 13; list-style: none; }
+  .listing li { border-bottom: 1px solid var(--rule); }
+  .listing li:first-child { border-top: 1px solid var(--rule-strong); }
+  .listing a { display: grid; grid-template-columns: 7.5rem 1fr auto; gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); text-decoration: none; }
+  .date { display: flex; align-items: baseline; gap: 10px; }
+  .date b { font: 400 2.75rem/1 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+  .date span { color: var(--ink-2); }
+  .listing .t { font-size: 1.5rem; line-height: 1.25; justify-self: start; }
+  .listing .v { color: var(--ink-2); }
+  .more { grid-column: 5 / 13; margin-top: var(--space-3); }
+
+  .join { padding-block: var(--space-6) var(--space-7); border-top: 3px double var(--rule-strong); }
+  .join h2 { grid-column: 1 / 8; font: 400 clamp(3.25rem, 7.4vw, 6rem)/.95 var(--display); letter-spacing: -.012em; }
+  .join .side { grid-column: 9 / 13; align-self: end; }
+  .join .side p { font-size: 1.375rem; line-height: 1.4; margin-bottom: var(--space-4); }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-block: var(--space-5) var(--space-4); }
+  footer .lockup { grid-column: 1 / 4; width: 100%; max-width: 230px; }
+  footer .col { grid-column: span 2; }
+  footer .col:first-of-type { grid-column: 7 / 9; }
+  footer h2 { font: 600 1rem/1.3 var(--text); margin-bottom: var(--space-2); }
+  footer ul { list-style: none; display: grid; gap: 6px; color: var(--ink-2); }
+  footer .fine { grid-column: 1 / 13; margin-top: var(--space-5); padding-top: var(--space-2); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; color: var(--ink-2); font-size: 1rem; }
+
+  @media (max-width: 900px) {
+    .mast { grid-template-columns: auto 1fr; }
+    .mast nav { justify-self: end; gap: var(--space-3); }
+    .mast .issue { display: none; }
+    .strap .w { display: none; }
+    .strap .gr:not(.end) { flex: 0 0 24px; }
+    .strap .gr.end { flex: 1; }
+    .title { padding-block: var(--space-5); }
+    .title h1, .title .by, .abstract { grid-column: 1 / -1; grid-row: auto; }
+    .abstract { margin-top: var(--space-5); }
+    .actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    section.block { padding-block: var(--space-5); }
+    .block > .grid > h2 { grid-column: 1 / -1; margin-bottom: var(--space-4); }
+    .contents, .listing, .more { grid-column: 1 / -1; }
+    .contents li { grid-template-columns: 1fr; gap: var(--space-1); padding-block: var(--space-3); }
+    .listing a { grid-template-columns: 5.5rem 1fr; row-gap: 2px; }
+    .listing .v { grid-column: 2; }
+    .date b { font-size: 2.25rem; }
+    .listing .t { font-size: 1.25rem; }
+    .join { padding-block: var(--space-5) var(--space-6); }
+    .join h2, .join .side { grid-column: 1 / -1; }
+    .join .side { margin-top: var(--space-4); }
+    footer .lockup { grid-column: 1 / -1; max-width: 200px; margin-bottom: var(--space-4); }
+    footer .grid { row-gap: var(--space-4); }
+    footer .col, footer .col:first-of-type { grid-column: span 6; }
+    footer .fine { flex-direction: column; gap: 4px; }
+  }
+  @media (max-width: 480px) {
+    .mast nav a:not(:last-child) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .u::after, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a href="#" aria-label="QATC home" class="crop wm"><img src="assets/qatc-logo.png" alt="QATC"></a>
+      <nav aria-label="Primary">
+        <a class="u" href="#what">About</a>
+        <a class="u" href="#events">Events</a>
+        <a class="u" href="#join">Join</a>
+      </nav>
+      <p class="issue sc">Issue placeholder</p>
+    </header>
+    <div class="strap sc"><span class="w">Quantitative &amp; Algorithmic</span><span class="gr" aria-hidden="true"></span><span class="g">Trading Club IITD</span><span class="gr end" aria-hidden="true"></span></div>
+
+    <section class="title grid" aria-labelledby="t">
+      <h1 id="t">Quantitative &amp; Algorithmic Trading&nbsp;Club</h1>
+      <p class="by sc">IIT Delhi</p>
+      <div class="abstract">
+        <h2>Abstract</h2>
+        <p>One-line tagline placeholder.</p>
+        <div class="actions">
+          <a class="btn" href="#join">Join QATC</a>
+          <a class="u on" href="#events">See upcoming events</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block" id="what" aria-labelledby="w">
+    <div class="wrap grid">
+      <h2 id="w">What we do</h2>
+      <ul class="contents">
+        <li><h3>Item one</h3><p>One-line description placeholder.</p></li>
+        <li><h3>Item two</h3><p>One-line description placeholder.</p></li>
+        <li><h3>Item three</h3><p>One-line description placeholder.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="events" aria-labelledby="e">
+    <div class="wrap grid">
+      <h2 id="e">Events</h2>
+      <ul class="listing">
+        <li><a href="#"><span class="date"><b>14</b><span class="sc">Nov</span></span><span class="t u">Event title</span><span class="v">Venue placeholder</span></a></li>
+        <li><a href="#"><span class="date"><b>28</b><span class="sc">Nov</span></span><span class="t u">Event title</span><span class="v">Venue placeholder</span></a></li>
+        <li><a href="#"><span class="date"><b>09</b><span class="sc">Jan</span></span><span class="t u">Event title</span><span class="v">Venue placeholder</span></a></li>
+      </ul>
+      <p class="more"><a class="u on" href="#">All events</a></p>
+    </div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="j">
+    <div class="wrap grid">
+      <h2 id="j">Join QATC</h2>
+      <div class="side">
+        <p>Short call-to-action placeholder.</p>
+        <a class="btn" href="#">Join QATC</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap grid">
+      <span class="crop lockup"><img src="assets/qatc-logo.png" alt="Quantitative &amp; Algorithmic Trading Club IITD"></span>
+      <div class="col"><h2>Contact</h2><ul><li><a class="u" href="#">Email placeholder</a></li><li>Address placeholder</li></ul></div>
+      <div class="col"><h2>Elsewhere</h2><ul><li><a class="u" href="#">Instagram</a></li><li><a class="u" href="#">LinkedIn</a></li></ul></div>
+      <div class="col"><h2>Club</h2><ul><li><a class="u" href="#what">About</a></li><li><a class="u" href="#events">Events</a></li></ul></div>
+      <p class="fine"><span>© 2026 QATC, IIT Delhi</span><span>Footer note placeholder</span></p>
+    </div>
+  </footer>
+</body>
+</html>

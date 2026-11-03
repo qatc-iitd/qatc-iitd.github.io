@@ -1,0 +1,20 @@
+# Sponsors and partners. Logos live in public/sponsors/ (official files from each firm's website, shown in white on the site).
+- id: jane-street
+  name: "Jane Street"
+  blurb: "Title Sponsor, QuantStorm 2026."
+  order: 1
+  url: "https://www.janestreet.com/"
+  logo: "/sponsors/jane-street.svg"
+  logoHeight: 54 # its circle mark makes the wordmark read small at the default 40
+- id: optiver
+  name: "Optiver"
+  blurb: "Title Sponsor, QuantStorm 2026."
+  order: 2
+  url: "https://optiver.com/"
+  logo: "/sponsors/optiver.svg"
+- id: qrt
+  name: "QRT"
+  blurb: "Associate Title Sponsor, QuantStorm 2026."
+  order: 3
+  url: "https://www.qube-rt.com/"
+  logo: "/sponsors/qrt.svg"

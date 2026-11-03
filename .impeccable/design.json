@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-26T00:00:00Z",
+  "title": "Design System: QATC, IIT Delhi",
+  "extensions": {
+    "colorMeta": {
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Ink Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(0% 0 0)",
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(53% 0 0)",
+          "oklch(67% 0 0)",
+          "oklch(81% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(53% 0 0)",
+          "oklch(67% 0 0)",
+          "oklch(81% 0 0)",
+          "oklch(95% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "margin-grey": {
+        "role": "neutral",
+        "displayName": "Margin Grey",
+        "canonical": "#b9b9b9",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(53% 0 0)",
+          "oklch(67% 0 0)",
+          "oklch(78.6% 0 0)",
+          "oklch(88% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255, 255, 255, .22)",
+        "tonalRamp": [
+          "rgba(255,255,255,.06)",
+          "rgba(255,255,255,.12)",
+          "rgba(255,255,255,.18)",
+          "rgba(255,255,255,.22)",
+          "rgba(255,255,255,.34)",
+          "rgba(255,255,255,.5)",
+          "rgba(255,255,255,.7)",
+          "rgba(255,255,255,.9)"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(255, 255, 255, .7)",
+        "tonalRamp": [
+          "rgba(255,255,255,.06)",
+          "rgba(255,255,255,.12)",
+          "rgba(255,255,255,.22)",
+          "rgba(255,255,255,.34)",
+          "rgba(255,255,255,.5)",
+          "rgba(255,255,255,.7)",
+          "rgba(255,255,255,.85)",
+          "rgba(255,255,255,.95)"
+        ]
+      },
+      "strap-green": {
+        "role": "primary",
+        "displayName": "Strap Green",
+        "canonical": "#4bcb30",
+        "tonalRamp": [
+          "oklch(15% 0.05 140)",
+          "oklch(27% 0.09 140)",
+          "oklch(40% 0.13 140)",
+          "oklch(53% 0.17 140)",
+          "oklch(64% 0.2 140)",
+          "oklch(74.5% 0.21 140)",
+          "oklch(85% 0.14 140)",
+          "oklch(95% 0.05 140)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "Home title-page heading only; once per site."
+      },
+      "display-l": {
+        "displayName": "Display L",
+        "purpose": "h1 on inner pages and event pages."
+      },
+      "display-m": {
+        "displayName": "Display M",
+        "purpose": "Hanging section titles; event date line."
+      },
+      "display-s": {
+        "displayName": "Display S",
+        "purpose": "Entry titles in contents lists."
+      },
+      "date-numeral": {
+        "displayName": "Date Numeral",
+        "purpose": "Day number in every date; 2.25rem under 900px, 3.25rem in the home Abstract, 1.75rem in compact lists."
+      },
+      "standfirst": {
+        "displayName": "Standfirst",
+        "purpose": "Intro sentence under inner-page h1, grey, max 34ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; prose max 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case structural heads inside a block (Abstract, Next event, footer columns)."
+      },
+      "small-caps": {
+        "displayName": "Small Caps",
+        "purpose": "Meta: months, event type, roles, session line, fact terms, byline. Strap uses 0.16em tracking."
+      },
+      "date-numeral-lead": {
+        "displayName": "Date Numeral, Lead",
+        "purpose": "Next-event day number inside the home Abstract."
+      },
+      "date-numeral-narrow": {
+        "displayName": "Date Numeral, Narrow",
+        "purpose": "Listing day numbers under 900px."
+      },
+      "date-numeral-compact": {
+        "displayName": "Date Numeral, Compact",
+        "purpose": "Day numbers in the compact past-events archive."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One-line statements above an action: home tagline and next-event title, closing call-to-action text, Team names."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Masthead navigation, session line and strap caps."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "House easing (strong ease-out) for underline, button and icon lift, and scroll reveal."
+      },
+      {
+        "name": "underline-grow",
+        "value": "transform scaleX(.0001 → 1) 220ms var(--ease), origin left",
+        "purpose": "Signature hover motion: link underlines grow from the left on hover (fine pointers) and focus; held on current page and standalone links."
+      },
+      {
+        "name": "button-lift",
+        "value": "transform translateY(-2px) 160ms var(--ease)",
+        "purpose": "Button hover lift; resets on :active."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { transition: none }",
+        "purpose": "Removes both transitions."
+      },
+      {
+        "name": "scroll-reveal",
+        "value": "opacity 0→1 + translateY(8px→0), 600ms var(--ease), 50ms stagger, once",
+        "purpose": "Below-the-fold section parts settle into place as they scroll into view; never on the first screen; reduced motion gets an opacity-only 300ms fade."
+      },
+      {
+        "name": "ribbon",
+        "value": "draw-in scaleX 0→1 2600ms var(--ease) once; mesh translateX ±160px over 60s linear infinite; sparkles opacity .1↔.9 5.5s alternate",
+        "purpose": "Ribbon behind page tops (Home hero, inner-page title bands). Reduced motion: static and complete."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "narrow",
+        "value": "600px"
+      }
+    ],
+    "rules": [
+      {
+        "name": "rule-default",
+        "value": "1px solid var(--rule)",
+        "purpose": "Between entries."
+      },
+      {
+        "name": "rule-open",
+        "value": "1px solid var(--rule-strong)",
+        "purpose": "Opens a list or block."
+      },
+      {
+        "name": "rule-closing",
+        "value": "3px double var(--rule-strong)",
+        "purpose": "Opens closing sections."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--green); outline-offset: 4px",
+        "purpose": "Global focus-visible state."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one green action per page region.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Event details</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--green, #4bcb30); color: #000; text-decoration: none; font: 600 1.0625rem/1.1 var(--text, 'Source Serif 4 Variable', Georgia, serif); border: 1px solid var(--green, #4bcb30); border-radius: 0; transition: transform 160ms cubic-bezier(.2,.7,.2,1); } .ds-btn:hover { transform: translateY(-2px); } .ds-btn:active { transform: none; } .ds-btn:focus-visible { outline: 2px solid var(--green, #4bcb30); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-btn { transition: none; } }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Every secondary action.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">How to join</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: transparent; color: var(--ink, #fff); text-decoration: none; font: 600 1.0625rem/1.1 var(--text, 'Source Serif 4 Variable', Georgia, serif); border: 1px solid var(--rule-strong, rgba(255,255,255,.7)); border-radius: 0; transition: transform 160ms cubic-bezier(.2,.7,.2,1); } .ds-btn-ghost:hover { transform: translateY(-2px); border-color: var(--ink, #fff); } .ds-btn-ghost:active { transform: none; } .ds-btn-ghost:focus-visible { outline: 2px solid var(--green, #4bcb30); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-btn-ghost { transition: none; } }"
+    },
+    {
+      "name": "Underline Link",
+      "kind": "custom",
+      "refersTo": "nav-link",
+      "description": "Signature motion: underline grows from the left; held when current or standalone.",
+      "html": "<p class=\"ds-u-demo\"><a class=\"ds-u\" href=\"#\">Events</a> <a class=\"ds-u ds-on\" href=\"#\">Join QATC</a></p>",
+      "css": ".ds-u-demo { display: flex; gap: 40px; background: #000; color: #fff; padding: 16px; font: 400 1.0625rem/1.55 'Source Serif 4 Variable', Georgia, serif; } .ds-u { color: inherit; text-decoration: none; position: relative; } .ds-u::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(.0001); transform-origin: left; transition: transform 220ms cubic-bezier(.2,.7,.2,1); } .ds-u:hover::after, .ds-u:focus-visible::after, .ds-u.ds-on::after { transform: scaleX(1); } .ds-u:focus-visible { outline: 2px solid #4bcb30; outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-u::after { transition: none; } }"
+    },
+    {
+      "name": "Masthead Strap",
+      "kind": "nav",
+      "description": "Logo-lockup grammar under the masthead: white small caps, green rule, green small caps.",
+      "html": "<div class=\"ds-strap\"><span>Quantitative &amp; Algorithmic</span><span class=\"ds-gr\"></span><span class=\"ds-g\">Trading Club IITD</span><span class=\"ds-gr ds-end\"></span></div>",
+      "css": ".ds-strap { background: #000; color: #fff; border-top: 1px solid rgba(255,255,255,.7); padding: 12px 0; display: flex; align-items: center; gap: 18px; font: 400 1.0625rem/1.3 'Source Serif 4 Variable', Georgia, serif; font-variant-caps: all-small-caps; letter-spacing: .16em; } .ds-g { color: #4bcb30; } .ds-gr { flex: 1; height: 1px; background: #4bcb30; } .ds-end { flex: 0 0 48px; }"
+    },
+    {
+      "name": "Listing Row",
+      "kind": "custom",
+      "refersTo": "listing-row",
+      "description": "Date numeral, title with small-caps type, venue; ruled, never boxed.",
+      "html": "<ul class=\"ds-listing\"><li><a href=\"#\"><span class=\"ds-date\"><b>14</b><span>Nov</span></span><span><span class=\"ds-t\">Event title</span><span class=\"ds-k\">Workshop</span></span><span class=\"ds-v\">Venue placeholder</span></a></li><li><a href=\"#\"><span class=\"ds-date\"><b>28</b><span>Nov</span></span><span><span class=\"ds-t\">Event title</span><span class=\"ds-k\">Talk</span></span><span class=\"ds-v\">Venue placeholder</span></a></li></ul>",
+      "css": ".ds-listing { list-style: none; margin: 0; padding: 0; background: #000; color: #fff; font: 400 1.125rem/1.55 'Source Serif 4 Variable', Georgia, serif; } .ds-listing li { border-bottom: 1px solid rgba(255,255,255,.22); } .ds-listing li:first-child { border-top: 1px solid rgba(255,255,255,.7); } .ds-listing a { display: grid; grid-template-columns: 7.5rem minmax(0,1fr) auto; gap: 40px; align-items: baseline; padding: 24px 0; color: inherit; text-decoration: none; } .ds-listing a:hover .ds-t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .ds-listing a:focus-visible { outline: 2px solid #4bcb30; outline-offset: 4px; } .ds-date { display: flex; align-items: baseline; gap: 10px; } .ds-date b { font: 400 2.75rem/1 Gloock, 'Times New Roman', serif; font-variant-numeric: lining-nums tabular-nums; } .ds-date span, .ds-k { color: #b9b9b9; font-variant-caps: all-small-caps; letter-spacing: .09em; } .ds-t { font-size: 1.5rem; line-height: 1.25; display: block; } .ds-k { display: block; margin-top: 2px; } .ds-v { color: #b9b9b9; text-align: right; }"
+    },
+    {
+      "name": "Hanging Section",
+      "kind": "card",
+      "description": "Section shell: hairline top, Display M title in columns 1-3, content from column 5.",
+      "html": "<section class=\"ds-block\"><h2>What we do</h2><div class=\"ds-body\"><p>Content starts at column five.</p></div></section>",
+      "css": ".ds-block { background: #000; color: #fff; border-top: 1px solid rgba(255,255,255,.22); padding: 64px 0; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 24px; font: 400 1.125rem/1.55 'Source Serif 4 Variable', Georgia, serif; } .ds-block h2 { grid-column: 1 / 4; margin: 0; font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.05 Gloock, 'Times New Roman', serif; } .ds-body { grid-column: 5 / 13; }"
+    },
+    {
+      "name": "Sidenote",
+      "kind": "custom",
+      "refersTo": "sidenote",
+      "description": "Grey aside opened by a hairline, beside the prose.",
+      "html": "<aside class=\"ds-note\">Sidenote placeholder: a short aside or definition.</aside>",
+      "css": ".ds-note { background: #000; color: #b9b9b9; border-top: 1px solid rgba(255,255,255,.22); padding-top: 16px; font: 400 1rem/1.5 'Source Serif 4 Variable', Georgia, serif; max-width: 22ch; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Research Journal",
+    "overview": "Every page is a page of one journal set in white ink on a black ground. Home is the title page, with the next event sitting inside its Abstract. About reads as an article with sidenotes, Events as forthcoming listings plus an archive of back issues, Team as an editorial masthead, Sponsors as acknowledgements. Hierarchy comes from typesetting: a high-contrast display serif, a text serif with true small caps, hairline rules between entries and a twelve-column grid with hanging section titles. Nothing is boxed.\n\nThe density is generous and calm, more like a printed page than an app. The only colour beyond black, white and one grey belongs to the club's own logo. Green appears where the logo lockup's grammar is borrowed (the masthead strap) and on the one primary action per region. Red lives only inside the logo artwork. The surface is flat: no radii, no shadows, no cards, no fills behind content.\n\nThe logo is the club's PNG (640×640, on black), cropped with CSS geometry into a wordmark and a lockup. It is never redrawn, recoloured or traced.",
+    "keyCharacteristics": [
+      "Pure black ground, white ink, one grey for secondary text and meta.",
+      "Gloock for titles and big date numerals; Source Serif 4 for everything else, with true small caps for meta.",
+      "Hairline white rules separate entries; a stronger rule opens a list; a double rule opens closing sections.",
+      "Section titles hang in columns 1–3, content starts at column 5.",
+      "Square everything. Flat everything.",
+      "One motion: underlines grow from the left."
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Green Rule",
+        "body": "Green is the logo's colour, not the site's. It appears only on the primary button, the masthead strap and focus/selection states. Secondary actions use the ghost button. If a second green fill appears in one region, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Logo-Only Red Rule",
+        "body": "The logo's red (#E52222) exists only inside the logo image. It is not a token and never appears in CSS.",
+        "section": "colors"
+      },
+      {
+        "name": "The True Small Caps Rule",
+        "body": "Meta is set with `font-variant-caps: all-small-caps`, never with uppercase text and a smaller font size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Gloock Numerals Rule",
+        "body": "Big date numbers are set in the display face. Dates are a headline element in this journal, not a table cell.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hanging Title Rule",
+        "body": "Section titles hang in the left three columns and content starts at column five. The empty fourth column is the margin of the page, so don't fill it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Rules-Not-Boxes Rule",
+        "body": "Entries are separated by horizontal rules, never put inside cards, panels or tinted containers.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the ground pure black (ink-black) and set all secondary text in margin-grey.",
+      "Do use one green primary button per page region and the ghost button for every other action.",
+      "Do separate entries with 1px hairlines, open lists with the strong hairline, and open closing sections with the 3px double rule.",
+      "Do hang section titles in columns 1–3 and start content at column 5.",
+      "Do set meta in true small caps and big date numerals in Gloock.",
+      "Do use the club's PNG logo through the existing crops only.",
+      "Do use the growing underline as the only hover motion besides the button lift, and remove both under reduced motion.",
+      "Do show missing content as a marked placeholder in grey."
+    ],
+    "donts": [
+      "Don't add radii, shadows, cards, tinted panels or gradients.",
+      "Don't use green for text emphasis, headings, icons or backgrounds outside the primary button, the masthead strap and focus/selection.",
+      "Don't use the logo's red anywhere outside the logo image.",
+      "Don't redraw, trace, recolour or re-letter the logo.",
+      "Don't fake small caps with uppercase text at a reduced size.",
+      "Don't put small-caps or label lines above headings as kickers or eyebrows. Labels head a structural block (Abstract, Next event, footer columns) and small caps carry meta.",
+      "Don't add looping, scroll-triggered or entrance animation."
+    ]
+  }
+}

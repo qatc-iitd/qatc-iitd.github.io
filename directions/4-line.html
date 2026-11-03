@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QATC · Direction 4 · One line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --ink: #fff;
+    --ink-2: #b5b5b5;
+    --green: #4bcb30;
+    --font: "Jost", "Century Gothic", sans-serif;
+    --gutter: clamp(16px, 5vw, 72px);
+    --field: 41.5%; /* left field where the line lives */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color-scheme: dark; scrollbar-color: #333 var(--bg); }
+  body { position: relative; background: var(--bg); color: var(--ink); font: 300 1.1875rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--green); color: #000; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+  img { display: block; }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding-inline: var(--gutter); }
+  .col { margin-left: var(--field); max-width: 640px; position: relative; z-index: 1; }
+
+  .crop { position: relative; overflow: hidden; display: block; }
+  .crop img { position: absolute; max-width: none; width: 113.07%; left: -7.07%; }
+  .lockup { aspect-ratio: 566 / 350; } .lockup img { top: -38.86%; }
+
+  header { display: flex; justify-content: flex-end; padding-block: 28px; }
+  header nav { display: flex; gap: 36px; font-weight: 400; font-size: 1rem; letter-spacing: .02em; }
+  header nav a { text-decoration: none; padding-block: 6px; }
+  header nav a:hover { color: var(--green); }
+
+  .hero { padding-top: clamp(48px, 9vh, 112px); padding-bottom: clamp(120px, 16vw, 220px); }
+  .hero h1 { width: min(100%, 560px); }
+  .hero .tag { margin-top: 56px; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.3; font-weight: 300; }
+  .actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+  .btn { display: inline-flex; align-items: center; height: 52px; padding-inline: 28px; background: var(--green); color: #000; text-decoration: none; font: 500 1.0625rem/1 var(--font); letter-spacing: .02em; transition: transform 160ms cubic-bezier(.2, .7, .2, 1); }
+  .btn:hover { transform: translateY(-2px); }
+  .link { font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+  .link:hover { color: var(--green); }
+
+  section.s { padding-bottom: clamp(120px, 14vw, 200px); }
+  .s h2 { font: 400 clamp(1.875rem, 2.6vw, 2.375rem)/1.15 var(--font); letter-spacing: -.005em; margin-bottom: 56px; }
+  .items { list-style: none; display: grid; gap: 44px; }
+  .items h3 { font: 400 1.5rem/1.25 var(--font); }
+  .items p { color: var(--ink-2); margin-top: 4px; }
+  .evs { list-style: none; display: grid; gap: 36px; }
+  .evs a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 24px; text-decoration: none; align-items: baseline; }
+  .evs .d { font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .evs .t { font: 400 1.5rem/1.25 var(--font); }
+  .evs .v { grid-column: 2; color: var(--ink-2); margin-top: -18px; }
+  .evs a:hover .t { color: var(--green); }
+
+  .join { padding-bottom: clamp(120px, 14vw, 200px); }
+  .join h2 { font: 300 clamp(3rem, 6vw, 5.25rem)/1 var(--font); letter-spacing: -.02em; }
+  .join p { margin-top: 28px; font-size: 1.375rem; }
+  .join .actions { margin-top: 36px; }
+
+  footer { padding-bottom: 40px; color: var(--ink-2); font-size: 1rem; }
+  footer .col { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+  footer ul { list-style: none; display: flex; gap: 28px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--green); }
+
+  /* the line: one SVG path laid over the whole document */
+  #line { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+  #line path { fill: none; stroke: var(--green); stroke-linejoin: miter; stroke-linecap: butt; }
+  #line circle { fill: var(--green); }
+
+  @media (max-width: 900px) {
+    :root { --field: 30px; }
+    header nav { gap: 24px; }
+    .hero .tag { margin-top: 40px; }
+  }
+  @media (max-width: 480px) {
+    header nav a:not(:last-child) { display: none; }
+    .evs a { grid-template-columns: 1fr; gap: 2px; }
+    .evs .v { grid-column: 1; margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+  <svg id="line" aria-hidden="true"><path/><circle r="0"/></svg>
+  <div class="wrap">
+    <header><nav aria-label="Primary"><a href="#what">About</a><a href="#events">Events</a><a href="#join">Join</a></nav></header>
+
+    <section class="hero col">
+      <h1 class="crop lockup" id="logo"><img src="assets/qatc-logo.png" alt="QATC, Quantitative &amp; Algorithmic Trading Club IITD"></h1>
+      <p class="tag">One-line tagline placeholder.</p>
+      <div class="actions">
+        <a class="btn" href="#join">Join QATC</a>
+        <a class="link" href="#events">See upcoming events</a>
+      </div>
+    </section>
+
+    <section class="s col" id="what" aria-labelledby="w">
+      <h2 id="w" data-step>What we do</h2>
+      <ul class="items">
+        <li><h3>Item one</h3><p>One-line description placeholder.</p></li>
+        <li><h3>Item two</h3><p>One-line description placeholder.</p></li>
+        <li><h3>Item three</h3><p>One-line description placeholder.</p></li>
+      </ul>
+    </section>
+
+    <section class="s col" id="events" aria-labelledby="e">
+      <h2 id="e" data-step>Events</h2>
+      <ul class="evs">
+        <li><a href="#"><span class="d">14 Nov</span><span class="t">Event title</span><span class="v">Venue placeholder</span></a></li>
+        <li><a href="#"><span class="d">28 Nov</span><span class="t">Event title</span><span class="v">Venue placeholder</span></a></li>
+        <li><a href="#"><span class="d">09 Jan</span><span class="t">Event title</span><span class="v">Venue placeholder</span></a></li>
+      </ul>
+    </section>
+
+    <section class="join col" id="join" aria-labelledby="j">
+      <h2 id="j" data-step>Join QATC</h2>
+      <p>Short call-to-action placeholder.</p>
+      <div class="actions"><a class="btn" id="origin" href="#">Join QATC</a></div>
+    </section>
+
+    <footer>
+      <div class="col">
+        <span>© 2026 QATC, IIT Delhi</span>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Email placeholder</a></li></ul>
+      </div>
+    </footer>
+  </div>
+
+<script>
+  // Continues the logo's rising line backwards down the page, so that read
+  // bottom-to-top it starts at the Join button and rises into the logo.
+  (function () {
+    var svg = document.getElementById("line"), path = svg.querySelector("path"), dot = svg.querySelector("circle");
+    var logo = document.getElementById("logo"), origin = document.getElementById("origin");
+    var steps = Array.prototype.slice.call(document.querySelectorAll("[data-step]"));
+    // Tail of the logo's line inside the cropped lockup (566 x 350 crop of the 640px PNG).
+    var TAIL_X = 15 / 566, TAIL_Y = 260 / 350, STROKE = 8 / 566, SLOPE = 0.86;
+
+    function abs(el) { var r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
+
+    function draw() {
+      var W = document.documentElement.scrollWidth, H = document.documentElement.scrollHeight;
+      svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      var L = abs(logo), sw = Math.max(3, L.w * STROKE);
+      var tx = L.x + L.w * TAIL_X, ty = L.y + L.h * TAIL_Y;
+      var fieldL = Math.max(sw * 2, L.x - (L.x - 0) * 0.92); // leftmost x the line may reach
+      var span = tx - fieldL;
+      var n = steps.length, pts = [[tx, ty]], x = tx, y = ty;
+      var level = function (k) { return tx - span * ((k + 1) / (n + 1)); }; // each section steps further left
+      // leave the logo at once, at the logo's own angle, so the line never crosses the hero text
+      x = level(0); y = ty + (tx - x) * SLOPE; pts.push([x, y]);
+      steps.forEach(function (el, i) {
+        var target = level(i + 1);
+        var top = abs(el).y - 28;
+        var dx = x - target, dy = dx * SLOPE;
+        var startY = Math.max(y, top - dy);
+        if (startY > y) pts.push([x, startY]);
+        x = target; y = startY + dy; pts.push([x, y]);
+      });
+      var O = abs(origin), oy = O.y + O.h / 2, ox = O.x - sw * 3.2;
+      pts.push([x, oy]); pts.push([ox, oy]);
+      // extend a hair into the logo so the joint is seamless
+      var ext = sw * 0.6;
+      pts[0] = [tx + ext / Math.sqrt(1 + SLOPE * SLOPE), ty - ext * SLOPE / Math.sqrt(1 + SLOPE * SLOPE)];
+      path.setAttribute("d", pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(""));
+      path.setAttribute("stroke-width", sw.toFixed(2));
+      dot.setAttribute("cx", ox); dot.setAttribute("cy", oy); dot.setAttribute("r", (sw * 1.1).toFixed(2));
+    }
+    var raf; function schedule() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    addEventListener("resize", schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    logo.querySelector("img").addEventListener("load", schedule);
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
+    draw();
+  })();
+</script>
+</body>
+</html>

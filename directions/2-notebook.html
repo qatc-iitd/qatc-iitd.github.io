@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QATC · Direction 2 · Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --ink: #fff;
+    --ink-2: #bdbdbd;
+    --ink-3: #8f8f8f;
+    --line: rgba(255, 255, 255, .5);
+    --grid-major: rgba(255, 255, 255, .075);
+    --grid-minor: rgba(255, 255, 255, .035);
+    --green: #4bcb30;
+    --red: #e52222;
+    --sans: "Urbanist", "Segoe UI", sans-serif;
+    --math: "STIX Two Text", "Cambria Math", serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+    --u: 24px; /* the paper's cell: every vertical space is a multiple */
+    --gutter: clamp(16px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color-scheme: dark; scrollbar-color: #3a3a3a var(--bg); }
+  body {
+    color: var(--ink); font: 400 1.125rem/var(--u) var(--math); -webkit-font-smoothing: antialiased;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, var(--u) var(--u), var(--u) var(--u);
+    background-position: -1px -1px;
+  }
+  ::selection { background: var(--green); color: #000; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  img { display: block; }
+  i, .var { font-style: italic; }
+
+  .wrap { max-width: 1344px; margin: 0 auto; padding-inline: var(--gutter); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--u); }
+
+  .crop { position: relative; overflow: hidden; display: block; }
+  .crop img { position: absolute; max-width: none; width: 113.07%; left: -7.07%; }
+  .wm { aspect-ratio: 566 / 266; } .wm img { top: -51.13%; }
+  .lockup { aspect-ratio: 566 / 350; } .lockup img { top: -38.86%; }
+
+  header { display: flex; justify-content: space-between; align-items: center; height: calc(var(--u) * 4); }
+  header .wm { width: 96px; }
+  header nav { display: flex; gap: calc(var(--u) * 1.5); font: 500 1.0625rem/1 var(--sans); }
+  header nav a { text-decoration: none; padding-block: 8px; }
+  header nav a:hover { color: var(--green); }
+
+  /* hero */
+  .hero { padding-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 5); align-items: end; }
+  .hero .copy { grid-column: 1 / 6; }
+  .hero h1 { font: 600 clamp(2.75rem, 5vw, 4.5rem)/1.02 var(--sans); letter-spacing: -.025em; text-wrap: balance; }
+  .hero .inst { margin-top: var(--u); font: 500 1.125rem/var(--u) var(--sans); color: var(--ink-2); }
+  .hero .tag { margin-top: var(--u); font-size: 1.375rem; line-height: calc(var(--u) * 1.25); }
+  .actions { margin-top: calc(var(--u) * 2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--u) calc(var(--u) * 1.5); }
+  .btn { display: inline-flex; align-items: center; height: calc(var(--u) * 2); padding-inline: var(--u); background: var(--green); color: #000; text-decoration: none; font: 600 1.0625rem/1 var(--sans); transition: transform 160ms cubic-bezier(.2, .7, .2, 1); }
+  .btn:hover { transform: translateY(-2px); }
+  .link { font: 500 1.0625rem/1 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--green); }
+  .link:hover { color: var(--green); }
+
+  figure { grid-column: 6 / 13; }
+  figure svg { width: calc(100% - 72px); height: auto; overflow: visible; }
+  .axis { stroke: var(--line); stroke-width: 1; fill: none; }
+  .tick text, .ax-label { font: 400 12px var(--mono); fill: var(--ink-3); }
+  .ax-label.m { font: italic 15px var(--math); fill: var(--ink-2); }
+  .tick line { stroke: var(--line); }
+  .walk { fill: none; stroke: var(--green); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .dd-guide { stroke: var(--ink-3); stroke-dasharray: 2 4; }
+  .band { fill: none; stroke: rgba(255, 255, 255, .42); stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
+  .mean { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1; stroke-dasharray: 6 5; }
+  .th-note { font: 14px var(--math); fill: var(--ink-2); }
+  .dd-note { font: italic 14px var(--math); fill: var(--ink-2); }
+  .dd-mark { fill: var(--red); }
+  figcaption { margin-top: var(--u); color: var(--ink-2); font-size: 1rem; max-width: 60ch; }
+  figcaption b { color: var(--ink); font-weight: 600; }
+
+  /* draw once: a clip rectangle scales open (transform only) */
+  .reveal { transform-box: fill-box; transform-origin: left center; animation: open 1700ms cubic-bezier(.25, .7, .15, 1) 250ms both; }
+  .dd { animation: fade 400ms ease-out 1650ms both; }
+  @keyframes open { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* sections */
+  section.s { padding-block: calc(var(--u) * 4); }
+  .s h2 { grid-column: 1 / -1; font: 600 clamp(2rem, 3vw, 2.5rem)/calc(var(--u) * 2) var(--sans); letter-spacing: -.02em; margin-bottom: calc(var(--u) * 2); }
+  .defs { grid-column: 1 / -1; list-style: none; border-top: 1px solid var(--line); }
+  .defs li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--u); padding-block: var(--u); border-bottom: 1px solid var(--grid-major); align-items: baseline; }
+  .defs h3 { grid-column: 1 / 5; font: 600 1.5rem/calc(var(--u) * 1.5) var(--sans); letter-spacing: -.01em; }
+  .defs p { grid-column: 5 / 11; font-style: italic; color: var(--ink-2); }
+  .defs .eq { grid-column: 12; justify-self: end; color: var(--ink-3); }
+
+  .ev { grid-column: 1 / -1; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .ev th { text-align: left; font: 400 12px/var(--u) var(--mono); color: var(--ink-3); text-transform: lowercase; padding-bottom: 0; border-bottom: 1px solid var(--line); height: calc(var(--u) * 2); vertical-align: bottom; }
+  .ev td { height: calc(var(--u) * 3); border-bottom: 1px solid var(--grid-major); vertical-align: middle; }
+  .ev .d { font: 400 1rem var(--mono); color: var(--ink-2); width: 22%; }
+  .ev .t { font: 600 1.375rem/1.2 var(--sans); }
+  .ev .t a { text-decoration: none; }
+  .ev .t a:hover { color: var(--green); }
+  .ev .v { font-style: italic; color: var(--ink-2); text-align: right; }
+
+  .join { padding-block: calc(var(--u) * 5) calc(var(--u) * 6); }
+  .join h2 { grid-column: 1 / 8; font: 600 clamp(3rem, 6vw, 5.5rem)/1 var(--sans); letter-spacing: -.03em; margin: 0; }
+  .join .side { grid-column: 8 / 13; align-self: end; }
+  .join .side p { font-size: 1.375rem; line-height: calc(var(--u) * 1.25); margin-bottom: calc(var(--u) * 1.5); }
+  .join .note { grid-column: 1 / 12; grid-row: 2; margin-top: calc(var(--u) * 2); color: var(--ink-3); }
+  /* end-of-proof box, flush right on the last line as in a paper */
+  .qed { grid-column: 12; grid-row: 2; justify-self: end; align-self: center; width: 14px; height: 14px; border: 1.5px solid var(--ink); margin-top: calc(var(--u) * 2); }
+
+  footer { border-top: 1px solid var(--line); padding-block: calc(var(--u) * 2); }
+  footer .lockup { grid-column: 1 / 4; max-width: 210px; width: 100%; }
+  footer ul { grid-column: 7 / 13; list-style: none; display: flex; flex-wrap: wrap; gap: 8px var(--u); justify-content: flex-end; align-self: center; font: 500 1rem/var(--u) var(--sans); color: var(--ink-2); }
+  footer ul a { text-decoration: none; } footer ul a:hover { color: var(--green); }
+  footer .fine { grid-column: 1 / -1; margin-top: calc(var(--u) * 2); display: flex; justify-content: space-between; font: 400 12px/var(--u) var(--mono); color: var(--ink-3); }
+
+  @media (max-width: 960px) {
+    .hero { padding-top: calc(var(--u) * 2); padding-bottom: calc(var(--u) * 3); }
+    .hero .copy, figure { grid-column: 1 / -1; }
+    figure { margin-top: calc(var(--u) * 3); }
+    .tick text { font-size: 20px; }
+    .ax-label.m, .dd-note, .th-note { font-size: 22px; }
+    figure svg { width: calc(100% - 64px); } /* room for the band labels */
+    .join .note { grid-column: 1 / -1; grid-row: auto; }
+    .qed { grid-row: auto; grid-column: 1 / -1; }
+    section.s { padding-block: calc(var(--u) * 3); }
+    .defs li { grid-template-columns: 1fr auto; row-gap: 4px; }
+    .defs h3 { grid-column: 1; }
+    .defs .eq { grid-column: 2; grid-row: 1; }
+    .defs p { grid-column: 1 / -1; }
+    .ev thead { display: none; }
+    .ev tr { display: grid; grid-template-columns: 1fr; padding-block: 12px; border-bottom: 1px solid var(--grid-major); }
+    .ev td { height: auto; border: 0; width: auto; text-align: left; }
+    .ev .d { width: auto; font-size: .875rem; }
+    .ev .v { text-align: left; }
+    .join { padding-block: calc(var(--u) * 3) calc(var(--u) * 4); }
+    .join h2, .join .side, .join .note { grid-column: 1 / -1; }
+    .join .side { margin-top: calc(var(--u) * 1.5); }
+    footer .lockup { grid-column: 1 / -1; max-width: 180px; }
+    footer ul { grid-column: 1 / -1; justify-content: flex-start; margin-top: var(--u); }
+    footer .fine { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    header nav a:not(:last-child) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .dd { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="#" class="crop wm" aria-label="QATC home"><img src="assets/qatc-logo.png" alt="QATC"></a>
+      <nav aria-label="Primary"><a href="#what">About</a><a href="#events">Events</a><a href="#join">Join</a></nav>
+    </header>
+
+    <section class="hero grid" aria-labelledby="t">
+      <div class="copy">
+        <h1 id="t">Quantitative &amp; Algorithmic Trading Club</h1>
+        <p class="inst">IIT Delhi</p>
+        <p class="tag">One-line tagline placeholder.</p>
+        <div class="actions">
+          <a class="btn" href="#join">Join QATC</a>
+          <a class="link" href="#events">See upcoming events</a>
+        </div>
+      </div>
+      <figure>
+        <svg id="plot" viewBox="0 0 720 400" role="img" aria-labelledby="figcap">
+          <defs><clipPath id="clip"><rect class="reveal" x="60" y="-20" width="660" height="420"/></clipPath></defs>
+          <g id="ticks"></g>
+          <path class="axis" d="M60 10 V350 H710"/>
+          <text class="ax-label m" x="718" y="355">t</text>
+          <g id="theory"></g>
+          <text class="ax-label m" x="48" y="14" text-anchor="end">S<tspan baseline-shift="sub" font-size="11">t</tspan></text>
+          <path id="walk" class="walk" clip-path="url(#clip)"/>
+          <g class="dd" id="dd"></g>
+        </svg>
+        <figcaption id="figcap"><b>Fig. 1.</b> One sample path of <i>S</i><sub><i>t</i>+1</sub> = <i>S</i><sub><i>t</i></sub> + <i>ε</i><sub><i>t</i></sub>, &nbsp;<i>ε</i><sub><i>t</i></sub> ~ 𝒩(<i>μ</i>, <i>σ</i>²), 200 steps. Synthetic data, drawn once.</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="s" id="what" aria-labelledby="w">
+    <div class="wrap grid">
+      <h2 id="w">What we do</h2>
+      <ol class="defs">
+        <li><h3>Item one</h3><p>One-line description placeholder.</p><span class="eq">(1)</span></li>
+        <li><h3>Item two</h3><p>One-line description placeholder.</p><span class="eq">(2)</span></li>
+        <li><h3>Item three</h3><p>One-line description placeholder.</p><span class="eq">(3)</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="s" id="events" aria-labelledby="e">
+    <div class="wrap grid">
+      <h2 id="e">Events</h2>
+      <table class="ev">
+        <thead><tr><th>date</th><th>event</th><th style="text-align:right">venue</th></tr></thead>
+        <tbody>
+          <tr><td class="d">2026-11-14</td><td class="t"><a href="#">Event title</a></td><td class="v">Venue placeholder</td></tr>
+          <tr><td class="d">2026-11-28</td><td class="t"><a href="#">Event title</a></td><td class="v">Venue placeholder</td></tr>
+          <tr><td class="d">2027-01-09</td><td class="t"><a href="#">Event title</a></td><td class="v">Venue placeholder</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="j">
+    <div class="wrap grid">
+      <h2 id="j">Join QATC</h2>
+      <div class="side">
+        <p>Short call-to-action placeholder.</p>
+        <a class="btn" href="#">Join QATC</a>
+      </div>
+      <p class="note"><i>E</i>[<i>X</i>] = ∑ <i>x</i> · <i>P</i>(<i>X</i> = <i>x</i>)</p>
+      <span class="qed" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap grid">
+      <span class="crop lockup"><img src="assets/qatc-logo.png" alt="Quantitative &amp; Algorithmic Trading Club IITD"></span>
+      <ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Email placeholder</a></li></ul>
+      <p class="fine"><span>© 2026 QATC, IIT Delhi</span><span>Footer note placeholder</span></p>
+    </div>
+  </footer>
+
+<script>
+  // Seeded random walk, built into one SVG path (no per-point DOM nodes).
+  (function () {
+    function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    var r = rng(40), n = 200, mu = 0.11, s = 0, pts = [0];
+    for (var i = 1; i < n; i++) { var u = r() || 1e-9, v = r(); s += mu + Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); pts.push(s); }
+    // Theory drawn alongside the sample: E[S_t] = μt and the ±σ√t band.
+    var mean = [], up = [], dn = [];
+    for (var q = 0; q < n; q++) { mean.push(mu * q); up.push(mu * q + Math.sqrt(q)); dn.push(mu * q - Math.sqrt(q)); }
+    var lo = Math.min(Math.min.apply(null, pts), Math.min.apply(null, dn)), hi = Math.max(Math.max.apply(null, pts), Math.max.apply(null, up));
+    var yMin = Math.floor(lo / 5) * 5, yMax = Math.ceil(hi / 5) * 5;
+    var X0 = 60, X1 = 700, Y0 = 350, Y1 = 20;
+    var x = function (i) { return X0 + (i / (n - 1)) * (X1 - X0); };
+    var y = function (val) { return Y0 - ((val - yMin) / (yMax - yMin)) * (Y0 - Y1); };
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p).toFixed(1); }).join("");
+    document.getElementById("walk").setAttribute("d", d);
+    var line = function (arr) { return arr.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p).toFixed(1); }).join(""); };
+    document.getElementById("theory").innerHTML =
+      '<path class="band" d="' + line(up) + '"/><path class="band" d="' + line(dn) + '"/>' +
+      '<path class="mean" d="' + line(mean) + '"/>' +
+      '<text class="th-note" x="' + (x(n - 1) + 8) + '" y="' + (y(mean[n - 1]) + 5) + '"><tspan font-style="italic">μt</tspan></text>' +
+      '<text class="th-note" x="' + (x(n - 1) + 8) + '" y="' + (y(up[n - 1]) + 5) + '"><tspan font-style="italic">μt + σ√t</tspan></text>' +
+      '<text class="th-note" x="' + (x(n - 1) + 8) + '" y="' + (y(dn[n - 1]) + 5) + '"><tspan font-style="italic">μt − σ√t</tspan></text>';
+
+    var ns = "http://www.w3.org/2000/svg", g = document.getElementById("ticks"), out = "";
+    for (var t = 0; t <= 200; t += 50) out += '<g class="tick"><line x1="' + x(Math.min(t, n - 1)) + '" x2="' + x(Math.min(t, n - 1)) + '" y1="350" y2="356"/><text x="' + x(Math.min(t, n - 1)) + '" y="374" text-anchor="middle">' + t + '</text></g>';
+    var step = (yMax - yMin) > 30 ? 10 : 5;
+    for (var k = yMin; k <= yMax; k += step) out += '<g class="tick"><line x1="54" x2="60" y1="' + y(k) + '" y2="' + y(k) + '"/><text x="48" y="' + (y(k) + 4) + '" text-anchor="end">' + k + '</text></g>';
+    g.innerHTML = out;
+
+    // Largest peak-to-trough fall: the one red mark on the page.
+    var peak = pts[0], pk = 0, dd = 0, a = 0, b = 0;
+    for (var j = 0; j < n; j++) { if (pts[j] > peak) { peak = pts[j]; pk = j; } if (peak - pts[j] > dd) { dd = peak - pts[j]; a = pk; b = j; } }
+    var xa = x(a), ya = y(pts[a]), xb = x(b), yb = y(pts[b]);
+    document.getElementById("dd").innerHTML =
+      '<line class="dd-guide" x1="' + xa + '" y1="' + ya + '" x2="' + xb + '" y2="' + ya + '"/>' +
+      '<line class="dd-guide" x1="' + xb + '" y1="' + ya + '" x2="' + xb + '" y2="' + (yb - 14) + '"/>' +
+      '<path class="dd-mark" d="M' + (xb - 5) + ' ' + (yb - 13) + 'L' + (xb + 5) + ' ' + (yb - 13) + 'L' + xb + ' ' + (yb - 4) + 'Z"/>' +
+      '<text class="dd-note" x="' + (xb + 10) + '" y="' + (yb + 22) + '">largest drawdown</text>';
+  })();
+</script>
+</body>
+</html>

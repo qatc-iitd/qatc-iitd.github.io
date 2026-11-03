@@ -1,0 +1,85 @@
+---
+import "../styles/global.css";
+import Masthead from "../components/Masthead.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../lib/site";
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · QATC, IIT Delhi` : `QATC · ${site.name}, IIT Delhi`;
+
+// WhatsApp and LinkedIn need full https:// addresses for the preview card.
+// They appear once `site` is set in astro.config.mjs; until then the paths stay relative.
+const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const card = abs("/og-card.png");
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="/qatc-logo.png">
+    {pageUrl && <link rel="canonical" href={pageUrl}>}
+
+    <!-- Link previews (WhatsApp, LinkedIn, X, Slack). Card source: scripts/og-card/ -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QATC, IIT Delhi">
+    <meta property="og:title" content={fullTitle}>
+    <meta property="og:description" content={description}>
+    {pageUrl && <meta property="og:url" content={pageUrl}>}
+    <meta property="og:image" content={card}>
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QATC logo with the line: Quantitative finance and algorithmic trading for every IIT Delhi student.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content={card}>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Masthead />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      // Subtle scroll reveal. Each section's parts (hanging title, then body) fade up
+      // as they enter the viewport, staggered slightly. Runs once per element.
+      (function () {
+        if (!("IntersectionObserver" in window)) return;
+        // Reduced motion still gets a gentle fade (no movement); see global.css.
+        var groups = document.querySelectorAll("main .block > .wrap, main .ev");
+        var items = [];
+        groups.forEach(function (g) {
+          Array.prototype.slice.call(g.children, 0, 4).forEach(function (el, i) {
+            // Leave anything already on screen alone: the first view never moves.
+            if (el.getBoundingClientRect().top < window.innerHeight) return;
+            el.style.setProperty("--reveal-delay", i * 50 + "ms");
+            el.classList.add("reveal", "pending");
+            items.push(el);
+          });
+        });
+        if (!items.length) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var el = en.target;
+            io.unobserve(el);
+            requestAnimationFrame(function () { el.classList.remove("pending"); });
+            el.addEventListener("transitionend", function done(e) {
+              if (e.target !== el) return; // ignore transitions from links inside
+              el.classList.remove("reveal");
+              el.style.removeProperty("--reveal-delay");
+              el.removeEventListener("transitionend", done);
+            });
+          });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        items.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

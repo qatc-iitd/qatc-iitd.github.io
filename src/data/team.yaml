@@ -1,0 +1,33 @@
+# Team list. Replace "Name placeholder" with each person's name; add linkedin: "https://..." to link a name.
+# Group order on the page is set by teamGroups in src/lib/site.ts; 'order' sets the order within a group.
+- id: faculty-advisor
+  name: "Prof. Neeraj Joshi"
+  role: "Faculty Advisor"
+  affiliation: "Department of Mathematics"
+  group: "Faculty advisor"
+  order: 1
+- id: overall
+  name: "Name placeholder"
+  role: "Overall Coordinator"
+  group: "Coordinators"
+  order: 1
+- id: competitions
+  name: "Name placeholder"
+  role: "Coordinator, Competitions & Events"
+  group: "Coordinators"
+  order: 2
+- id: research
+  name: "Name placeholder"
+  role: "Coordinator, Research Team"
+  group: "Coordinators"
+  order: 3
+- id: education
+  name: "Name placeholder"
+  role: "Coordinator, Education"
+  group: "Coordinators"
+  order: 4
+- id: outreach
+  name: "Name placeholder"
+  role: "Coordinator, Outreach, Sponsorship & Operations"
+  group: "Coordinators"
+  order: 5

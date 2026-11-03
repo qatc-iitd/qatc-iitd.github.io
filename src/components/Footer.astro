@@ -1,0 +1,55 @@
+---
+import { site, nav, real } from "../lib/site";
+import SocialIcon from "./SocialIcon.astro";
+const year = new Date().getFullYear();
+const social = [
+  { label: "Instagram", icon: "instagram" as const, url: real(site.instagram) },
+  { label: "LinkedIn", icon: "linkedin" as const, url: real(site.linkedin) },
+];
+---
+<footer>
+  <div class="wrap grid">
+    <a href="/" class="crop lockup logo" aria-label="QATC home"><img src="/qatc-logo.png" alt="Quantitative &amp; Algorithmic Trading Club IITD" width="640" height="640" loading="lazy"></a>
+    <div class="col c1">
+      <h2 class="label">Contact</h2>
+      <ul><li><a class="u" href={`mailto:${site.email}`}>{site.email}</a></li><li>{site.institution}</li></ul>
+    </div>
+    <div class="col">
+      <h2 class="label">Elsewhere</h2>
+      <ul class="social">
+        {social.map((s) => (
+          <li>{s.url ? (
+            <a class="icon" href={s.url} aria-label={`QATC on ${s.label}`} title={s.label}><SocialIcon name={s.icon} /></a>
+          ) : `${s.label} link placeholder`}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="col">
+      <h2 class="label">Club</h2>
+      <ul>{nav.map((n) => <li><a class="u" href={n.href}>{n.label}</a></li>)}</ul>
+    </div>
+    <p class="fine"><span>© {year} {site.short}, {site.institution}</span><span>{site.name}</span></p>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--rule-strong); padding-block: var(--space-5) var(--space-4); }
+  .logo { grid-column: 1 / 4; width: 100%; max-width: 230px; align-self: start; }
+  .col { grid-column: span 2; }
+  .c1 { grid-column: 7 / 9; }
+  h2 { margin-bottom: var(--space-2); }
+  ul { display: grid; gap: 6px; color: var(--ink-2); }
+  .social { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-left: -8px; }
+  /* 40px hit area around a 24px mark; the mark brightens to white on hover. */
+  .icon { display: grid; place-items: center; width: 40px; height: 40px; color: var(--ink-2); transition: transform 160ms var(--ease); }
+  .icon:focus-visible { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .icon:hover { color: var(--ink); transform: translateY(-2px); } }
+  @media (prefers-reduced-motion: reduce) { .icon { transition: none; } }
+  .fine { grid-column: 1 / 13; margin-top: var(--space-5); padding-top: var(--space-2); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: var(--space-3); color: var(--ink-2); font-size: 1rem; }
+  @media (max-width: 900px) {
+    .grid { row-gap: var(--space-4); }
+    .logo { grid-column: 1 / -1; max-width: 200px; }
+    .col, .c1 { grid-column: span 6; }
+    .fine { flex-direction: column; gap: 4px; margin-top: var(--space-2); }
+  }
+</style>

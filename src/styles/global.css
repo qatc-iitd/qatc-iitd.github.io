@@ -1,0 +1,124 @@
+@import "@fontsource/gloock/400.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
+
+:root {
+  --bg: #000;
+  --ink: #fff;
+  --ink-2: #b9b9b9;
+  --rule: rgba(255, 255, 255, .22);
+  --rule-strong: rgba(255, 255, 255, .7);
+  --green: #4bcb30;
+  --display: "Gloock", "Times New Roman", serif;
+  --text: "Source Serif 4 Variable", Georgia, serif;
+  --gutter: clamp(16px, 5vw, 64px);
+  --col-gap: clamp(16px, 2vw, 32px);
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px;
+  --space-5: 64px; --space-6: 104px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out (Emil Kowalski's UI curve) */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); scrollbar-color: #444 var(--bg); -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 1.125rem/1.55 var(--text); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: var(--green); color: #000; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .09em; font-variant-numeric: lining-nums; }
+.muted { color: var(--ink-2); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--gutter); top: -100px; background: var(--green); color: #000; padding: 10px 16px; font-weight: 600; z-index: 10; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* Logo: the club's PNG, cropped by geometry and never redrawn. */
+.crop { position: relative; overflow: hidden; display: block; }
+.crop img { position: absolute; max-width: none; width: 113.07%; height: auto; left: -7.07%; }
+.wm { aspect-ratio: 566 / 266; } .wm img { top: -51.13%; }
+.lockup { aspect-ratio: 566 / 350; } .lockup img { top: -38.86%; }
+
+/* Underlines grow from the left. Hover only on real pointers: taps fire false hovers. */
+.u { text-decoration: none; position: relative; }
+.u::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(.0001); transform-origin: left; transition: transform 220ms var(--ease); }
+.u:focus-visible::after, .u.on::after, .u[aria-current="page"]::after, a:focus-visible .u::after { transform: scaleX(1); }
+
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--green); color: #000; text-decoration: none; font: 600 1.0625rem/1.1 var(--text); border: 1px solid var(--green); transition: transform 160ms var(--ease); }
+.btn:active { transform: none; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+
+@media (hover: hover) and (pointer: fine) {
+  .u:hover::after, a:hover .u::after { transform: scaleX(1); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost:hover { border-color: var(--ink); }
+}
+
+/* Type roles */
+.display-xl { font: 400 clamp(3.25rem, 7.4vw, 6rem)/.98 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.display-l { font: 400 clamp(2.75rem, 5.6vw, 4.75rem)/1 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.display-m { font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.05 var(--display); text-wrap: balance; }
+.display-s { font: 400 clamp(1.625rem, 2.4vw, 2.125rem)/1.1 var(--display); }
+.standfirst { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.4; max-width: 34ch; }
+.label { font: 600 1rem/1.3 var(--text); }
+.prose { max-width: 65ch; }
+.prose p + p { margin-top: 1em; }
+.prose ul { list-style: disc; padding-left: 1.2em; margin-block: .5em 1em; }
+.prose li + li { margin-top: .35em; }
+.prose li::marker { color: var(--ink-2); }
+.prose strong { font-weight: 600; }
+.prose ul + p, .prose p + ul { margin-top: .5em; }
+
+/* Section shell: hanging title in the left three columns, content from column five. */
+.block { padding-block: var(--space-6); border-top: 1px solid var(--rule); }
+.block > .grid > .hang { grid-column: 1 / 4; }
+.block > .grid > .body { grid-column: 5 / 13; }
+.block.closing { border-top: 3px double var(--rule-strong); }
+
+/* Listings: date, title, meta */
+.listing li { border-bottom: 1px solid var(--rule); }
+.listing li:first-child { border-top: 1px solid var(--rule-strong); }
+.listing a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); text-decoration: none; }
+.date { display: flex; align-items: baseline; gap: 10px; }
+.date b { font: 400 2.75rem/1 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+.date span { color: var(--ink-2); }
+.listing .t { font-size: 1.5rem; line-height: 1.25; justify-self: start; }
+.listing .k { display: block; color: var(--ink-2); margin-top: 2px; }
+.listing .v { color: var(--ink-2); text-align: right; }
+.empty { padding-block: var(--space-3); border-top: 1px solid var(--rule-strong); color: var(--ink-2); }
+
+/* Wrapper that gives a page's top its ribbon (RibbonField variant="band") in its own stacking layer. */
+.band { position: relative; isolation: isolate; }
+
+/* Page header for inner pages */
+.page-head { padding-block: var(--space-6) var(--space-5); }
+.page-head h1 { grid-column: 1 / 10; }
+.page-head .standfirst { grid-column: 1 / 8; margin-top: var(--space-3); color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .block { padding-block: var(--space-5); }
+  .block > .grid > .hang, .block > .grid > .body { grid-column: 1 / -1; }
+  .block > .grid > .hang { margin-bottom: var(--space-4); }
+  .listing a { grid-template-columns: 5.5rem minmax(0, 1fr); row-gap: 2px; }
+  .listing .v { grid-column: 2; text-align: left; }
+  .date b { font-size: 2.25rem; }
+  .listing .t { font-size: 1.25rem; }
+  .page-head { padding-block: var(--space-5) var(--space-4); }
+  .page-head h1, .page-head .standfirst { grid-column: 1 / -1; }
+}
+
+/* Scroll reveal: content below the first screen settles into place once, like ink
+   settling on the page. The script in Base.astro only ever hides content that is
+   still off screen, so nothing visible flashes, and without JS everything shows. */
+.reveal { transition: opacity 600ms var(--ease), transform 600ms var(--ease); transition-delay: var(--reveal-delay, 0ms); }
+.reveal.pending { opacity: 0; transform: translateY(8px); transition: none; }
+
+/* Reduced motion: no movement, only a short, gentle fade. */
+@media (prefers-reduced-motion: reduce) {
+  .u::after, .btn { transition: none; }
+  .reveal { transition: opacity 300ms ease; transition-delay: 0ms; }
+  .reveal.pending { transform: none; }
+}

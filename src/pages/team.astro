@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import RibbonField from "../components/RibbonField.astro";
+import { teamGroups, real } from "../lib/site";
+
+const team = await getCollection("team");
+// Groups follow teamGroups in src/lib/site.ts; any others come after.
+const groups: string[] = teamGroups.filter((g) => team.some((m) => m.data.group === g));
+for (const m of team) if (!groups.includes(m.data.group)) groups.push(m.data.group);
+const members = (g: string) => team.filter((m) => m.data.group === g).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Team" description="The students who run the Quantitative & Algorithmic Trading Club, IIT Delhi.">
+  <div class="band">
+  <RibbonField variant="band" />
+  <div class="wrap">
+    <header class="page-head grid">
+      <h1 class="display-l">Team</h1>
+      <p class="standfirst">QATC is student-led. Each coordinator runs one part of the club, with guidance from our faculty advisor.</p>
+    </header>
+  </div>
+  </div>
+
+  {groups.map((g, i) => (
+    <section class="block" aria-labelledby={`g${i}`}>
+      <div class="wrap grid">
+        <h2 id={`g${i}`} class="hang display-m">{g}</h2>
+        <ul class="body people">
+          {members(g).map((m) => (
+            <li>
+              <p class="role sc">{m.data.role}</p>
+              <div>
+                <p class="name">{real(m.data.linkedin) ? <a class="u" href={m.data.linkedin}>{m.data.name}</a> : m.data.name}</p>
+                {m.data.affiliation && <p class="aff">{m.data.affiliation}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="block closing" aria-labelledby="help">
+    <div class="wrap grid">
+      <h2 id="help" class="hang display-m">Get involved</h2>
+      <div class="body cta">
+        <p>Want to help run competitions, research, sessions or outreach? Start by joining QATC.</p>
+        <a class="btn ghost" href="/about/#join">How to join</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* An editorial masthead: role in small caps, name set beside it in the text face. */
+  .people { border-top: 1px solid var(--rule-strong); max-width: 760px; }
+  .people li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4); align-items: baseline; padding-block: var(--space-2); border-bottom: 1px solid var(--rule); }
+  .role { color: var(--ink-2); }
+  .name { font-size: 1.375rem; line-height: 1.3; }
+  .name a { text-decoration: none; }
+  .aff { color: var(--ink-2); font-size: 1rem; margin-top: 2px; }
+  .cta p { font-size: 1.375rem; line-height: 1.4; margin-bottom: var(--space-3); max-width: 34ch; }
+  @media (max-width: 600px) {
+    .people li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

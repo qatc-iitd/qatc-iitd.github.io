@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import RibbonField from "../../components/RibbonField.astro";
+import EventList from "../../components/EventList.astro";
+import { getEvents } from "../../lib/site";
+
+const { upcoming, past } = await getEvents();
+// Group past events by year, newest first, like back issues.
+const byYear = past.reduce<Record<string, typeof past>>((acc, e) => {
+  const y = String(e.data.date.getFullYear());
+  (acc[y] ??= []).push(e);
+  return acc;
+}, {});
+const years = Object.keys(byYear).sort((a, b) => +b - +a);
+---
+<Base title="Events" description="Upcoming and past events from the Quantitative & Algorithmic Trading Club, IIT Delhi.">
+  <div class="band">
+  <RibbonField variant="band" />
+  <div class="wrap">
+    <header class="page-head grid">
+      <h1 class="display-l">Events</h1>
+      <p class="standfirst">Sessions, workshops and competitions run by QATC. Each event page says who can take part.</p>
+    </header>
+  </div>
+  </div>
+
+  <section class="block" aria-labelledby="up">
+    <div class="wrap grid">
+      <h2 id="up" class="hang display-m">Forthcoming</h2>
+      <div class="body">
+        <EventList events={upcoming} empty="No upcoming events yet. Check back soon, or follow us on Instagram." />
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="past">
+    <div class="wrap grid">
+      <h2 id="past" class="hang display-m">Past events</h2>
+      <div class="body archive">
+        {years.length === 0 && <p class="empty">Past events will be listed here.</p>}
+        {years.map((y) => (
+          <div class="year">
+            <h3 class="yr">{y}</h3>
+            <EventList events={byYear[y]} compact />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .archive { display: grid; gap: var(--space-5); }
+  .year { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+  .yr { font: 400 1.75rem/1 var(--display); font-variant-numeric: lining-nums; color: var(--ink-2); padding-top: var(--space-2); }
+  @media (max-width: 900px) {
+    .year { grid-template-columns: 1fr; gap: var(--space-2); }
+    .yr { padding-top: 0; }
+  }
+</style>

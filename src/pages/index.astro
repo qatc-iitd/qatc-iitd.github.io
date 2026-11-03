@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import RibbonField from "../components/RibbonField.astro";
+import { site, getEvents, day, mon, shortWhen, iso, eventHref, real } from "../lib/site";
+
+// Home is only the title page. About, Events, Team and Sponsors each live on their own page.
+const { next } = await getEvents();
+const reg = next ? real(next.data.register) : undefined;
+---
+<Base>
+  <div class="hero">
+  <RibbonField />
+  <div class="wrap">
+    <section class="title grid" aria-labelledby="t">
+      <h1 id="t" class="display-xl">Quantitative &amp; Algorithmic Trading&nbsp;Club</h1>
+      <p class="by sc">{site.institution}</p>
+
+      <div class="abstract">
+        <h2 class="label">Abstract</h2>
+        <p class="tag">{site.tagline}</p>
+
+        <div class="next">
+          <h2 class="label">Next event</h2>
+          {next ? (
+            <>
+              <a class="ev" href={eventHref(next)}>
+                <time class="date" datetime={iso(next.data.date)}><b>{day(next.data.date)}</b><span class="sc">{mon(next.data.date)}</span></time>
+                <span class="evt u">{next.data.title}</span>
+                <span class="meta">{shortWhen(next)}{next.data.time && `, ${next.data.time}`} · {next.data.venue}</span>
+              </a>
+              <div class="actions">
+                <a class="btn" href={reg ?? eventHref(next)}>{reg ? "Register" : "Event details"}</a>
+                <a class="u on" href="/about/#join">Join QATC</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <p class="none">No event scheduled yet. The next one will appear here.</p>
+              <div class="actions"><a class="btn" href="/events/">See past events</a><a class="u on" href="/about/#join">Join QATC</a></div>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  </div>
+  </div>
+</Base>
+
+<style>
+  /* The ribbon sits behind the title page, full width, in its own stacking layer. */
+  .hero { position: relative; isolation: isolate; }
+  /* The title page fills the screen below the masthead, then the footer closes it. */
+  .title { min-height: calc(100svh - 150px); padding-block: var(--space-6); align-content: center; align-items: end; }
+  .title h1 { grid-column: 1 / 10; }
+  .by { grid-column: 1 / 10; margin-top: var(--space-4); font-size: 1.25rem; color: var(--ink-2); }
+  .abstract { grid-column: 10 / 13; grid-row: 1 / 3; align-self: end; border-top: 1px solid var(--rule-strong); padding-top: var(--space-2); }
+  .tag { margin-top: var(--space-1); font-size: 1.375rem; line-height: 1.4; }
+  .next { margin-top: var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--rule); }
+  .ev { display: grid; gap: 2px; margin-top: var(--space-2); text-decoration: none; }
+  .ev .date b { font-size: 3.25rem; }
+  .evt { font-size: 1.375rem; line-height: 1.3; justify-self: start; margin-top: var(--space-1); }
+  .meta { color: var(--ink-2); font-size: 1rem; }
+  .none { margin-top: var(--space-1); color: var(--ink-2); }
+  .actions { margin-top: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+
+  @media (max-width: 900px) {
+    .title { min-height: 0; padding-block: var(--space-5) var(--space-6); align-content: start; }
+    .title h1, .by, .abstract { grid-column: 1 / -1; grid-row: auto; }
+    .abstract { margin-top: var(--space-5); }
+  }
+</style>

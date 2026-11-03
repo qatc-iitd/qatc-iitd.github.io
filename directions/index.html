@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QATC Homepage Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #000; --ink: #fff; --ink-2: #b8b8b8; --rule: rgba(255,255,255,.2); --green: #4bcb30; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color-scheme: dark; }
+  body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 "Hanken Grotesk", "Segoe UI", sans-serif; padding: clamp(24px, 5vw, 64px) clamp(16px, 5vw, 64px) 96px; max-width: 1180px; margin: 0 auto; }
+  ::selection { background: var(--green); color: #000; }
+  a { color: inherit; text-decoration-color: var(--green); text-underline-offset: 5px; }
+  a:hover { color: var(--green); }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.15; font-weight: 600; }
+  .lede { color: var(--ink-2); margin-top: 12px; max-width: 70ch; }
+  h2 { font-size: 1.5rem; font-weight: 600; margin: 64px 0 20px; }
+  .dir { border-top: 1px solid var(--rule); padding: 32px 0; display: grid; grid-template-columns: 220px 1fr; gap: 12px 40px; }
+  .dir h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; }
+  .dir h3 a { display: inline-block; margin-top: 8px; font-size: 1rem; font-weight: 600; }
+  dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 8px 20px; }
+  dt { color: var(--ink-2); }
+  dd { max-width: 72ch; }
+  ul.avoid { columns: 2; column-gap: 40px; padding-left: 1.1em; color: var(--ink-2); }
+  ul.avoid li { margin-bottom: 6px; break-inside: avoid; }
+  ul.avoid b { color: var(--ink); font-weight: 600; }
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th, td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; color: var(--ink-2); }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .dir { grid-template-columns: 1fr; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dd { margin-bottom: 10px; }
+    ul.avoid { columns: 1; }
+  }
+</style>
+</head>
+<body>
+  <h1>QATC homepage: four directions</h1>
+  <p class="lede">Same placeholder content in each, so only the design differs. Each page works at desktop and phone widths. The logo is the club's PNG, cropped, never redrawn. Brand colours are sampled from it: green #4BCB30, red #E52222, pure black.</p>
+
+  <h2>The directions</h2>
+
+  <article class="dir">
+    <h3>1 · Research journal<br><a href="1-journal.html">Open page</a></h3>
+    <dl>
+      <dt>Core idea</dt><dd>The club as a publication. The hero is a paper's title page: a huge title, the institution, then an "Abstract" block holding the tagline and buttons.</dd>
+      <dt>Typography</dt><dd>Gloock (a heavy, high-contrast display serif) for titles: confident, a little Didone, not a bookish default. Source Serif 4 for text, with real small caps for the masthead. Serifs contrast with the logo's geometry instead of copying it.</dd>
+      <dt>Colour</dt><dd>White on black almost everywhere. Green only on the buttons and the masthead rule. Red only inside the logo.</dd>
+      <dt>Grid &amp; rhythm</dt><dd>12 columns; section titles hang in the left three, content sits in the right eight. 8-based spacing (16/24/40/64/104), rules between entries.</dd>
+      <dt>Why it's QATC</dt><dd>The masthead copies the logo lockup's own grammar: white tracked caps, then green caps on a green rule.</dd>
+      <dt>Motion</dt><dd>Link underlines grow from the left on hover (transform only, 220ms).</dd>
+    </dl>
+  </article>
+
+  <article class="dir">
+    <h3>2 · Lab notebook<br><a href="2-notebook.html">Open page</a></h3>
+    <dl>
+      <dt>Core idea</dt><dd>The club as a page of working maths, on dark graph paper. The hero holds one real figure: a seeded random walk plotted with its theory (expected value μt and the ±σ√t band), plus a figure caption. It reads as a lecture figure, not a price chart.</dd>
+      <dt>Typography</dt><dd>Urbanist (geometric sans, close to the wordmark) for headings. STIX Two Text, the face of scientific papers, for body and notation. JetBrains Mono only for data: axis ticks and ISO dates.</dd>
+      <dt>Colour</dt><dd>Green is the sample path and the buttons. Red appears once: the marker on the walk's largest drawdown, echoing the logo's red arrow.</dd>
+      <dt>Grid &amp; rhythm</dt><dd>A 24px paper cell sets every vertical space; 120px major lines. Items carry equation numbers, events sit in a ruled table.</dd>
+      <dt>Why it's QATC</dt><dd>The plot is the logo's rising line made literal: noise, a drawdown, then the rise.</dd>
+      <dt>Motion</dt><dd>The walk draws once on load: a clip rectangle scales open, so only transform is animated. Shown complete under reduced motion.</dd>
+    </dl>
+  </article>
+
+  <article class="dir">
+    <h3>3 · Community photo essay<br><a href="3-community.html">Open page</a></h3>
+    <dl>
+      <dt>Core idea</dt><dd>The club as people doing things together. A full-bleed photo hero, then large photos at varied sizes and offsets (wide, tall, panoramic) that carry each section. Every placeholder says what photo belongs there.</dd>
+      <dt>Typography</dt><dd>Archivo set expanded and heavy, in caps, for headings: loud like a fest poster, still geometric. Hanken Grotesk for text.</dd>
+      <dt>Colour</dt><dd>Photos supply the colour. Green on the buttons, event months, and caption marks.</dd>
+      <dt>Grid &amp; rhythm</dt><dd>12 columns, deliberately asymmetric. One featured event large, two smaller beside it. Big section gaps (72–136px).</dd>
+      <dt>Why it's QATC</dt><dd>The rising green bars from inside the logo's "A" mark every caption. The logo blends into photos (screen blend), so it never sits in a black box.</dd>
+      <dt>Motion</dt><dd>Photos rise 28px and fade in once as they scroll into view.</dd>
+    </dl>
+  </article>
+
+  <article class="dir">
+    <h3>4 · One line<br><a href="4-line.html">Open page</a></h3>
+    <dl>
+      <dt>Core idea</dt><dd>The logo's green line carries the whole page. One SVG path picks up exactly where the logo's line starts, at the same angle and weight, and steps down the left side past each section to finish at the Join button. Read bottom to top: it starts at Join and rises into the logo.</dd>
+      <dt>Typography</dt><dd>Jost only, light and regular: a Futura-like geometric sans that matches the wordmark's round Q and C. One face keeps the page quiet.</dd>
+      <dt>Colour</dt><dd>The line and the buttons are the only green. No other rules, borders or fills.</dd>
+      <dt>Grid &amp; rhythm</dt><dd>Two zones: the line's field (left ~40%) and one narrow content column. Very large section gaps (120–200px).</dd>
+      <dt>Why it's QATC</dt><dd>It is literally the logo, extended. No other club can use it.</dd>
+      <dt>Motion</dt><dd>None, on purpose: the stillness is the point. The line redraws on resize so it always meets its anchors.</dd>
+    </dl>
+  </article>
+
+  <h2>Anti-patterns avoided</h2>
+  <ul class="avoid">
+    <li><b>Terminal look:</b> no tickers, candlesticks, order books, number dashboards or green monospace walls.</li>
+    <li><b>AI tells:</b> no purple/blue gradients, glass, glow blobs, neon halos or gradient text.</li>
+    <li><b>Card soup:</b> no grids of identical cards, nested cards or icon tiles.</li>
+    <li><b>Template heroes:</b> no centered headline over three boxes, no stat rows, no labels above headings.</li>
+    <li><b>Fake content:</b> no invented stats, testimonials or slogans.</li>
+    <li><b>Brand drift:</b> logo never redrawn; green used sparingly; red only as a detail.</li>
+    <li><b>Icons:</b> no emoji or Unicode symbols standing in for icons.</li>
+    <li><b>Motion:</b> transform and opacity only, nothing loops, reduced-motion respected.</li>
+  </ul>
+
+  <h2>Comparison</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Direction</th><th>Strengths</th><th>Risks</th><th>Build-out effort</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Journal</td><td>Feels serious and well made; type does all the work; content-heavy pages (projects, write-ups) fit naturally.</td><td>Least "cool" for first-years; can read as a literary magazine rather than quant; needs good writing to shine.</td><td>Low. Plain type and lists; easy to template in Astro.</td></tr>
+        <tr><td>2 · Notebook</td><td>Shows the actual subject (probability) on the first screen; real figures can recur on project pages; most distinctly "quant".</td><td>Closest to the do-not list: a careless figure turns into a stock chart. Grid paper can feel busy if overused.</td><td>Medium. Needs a small reusable SVG plot component and figure discipline.</td></tr>
+        <tr><td>3 · Community</td><td>Most welcoming; answers "are these my people?"; your event photos become the main asset.</td><td>Only as good as the photos; weakest without them; the layout itself is the least unique of the four.</td><td>Medium. Simple to code, but needs curated photos and image optimisation.</td></tr>
+        <tr><td>4 · One line</td><td>Unmistakably QATC; very fast; memorable from one screen; ties the site to the logo forever.</td><td>Line placement must be re-tuned as content grows; sparse pages can feel empty; the logo PNG gets soft at large sizes (needs an SVG logo).</td><td>Medium. Content is easy; the line script needs care for new page types.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

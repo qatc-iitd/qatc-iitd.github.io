@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import RibbonField from "../../components/RibbonField.astro";
+import { iso, real, isPast as past, fullWhen } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const events = await getCollection("events");
+  return events.map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+
+const { e } = Astro.props;
+const { Content } = await render(e);
+const isPast = past(e);
+const reg = real(e.data.register);
+const when = fullWhen(e);
+const comma = when.indexOf(", ");
+---
+<Base title={e.data.title} description={e.data.summary}>
+  <div class="band">
+  <RibbonField variant="band" />
+  <div class="wrap">
+    <article class="ev grid">
+      <p class="crumb"><a class="u on" href="/events/">Events</a></p>
+      <header class="head">
+        <time class="when display-m" datetime={iso(e.data.date)}>{when.slice(0, comma + 2)}<span class="nb">{when.slice(comma + 2)}</span></time>
+        <h1 class="display-l">{e.data.title}</h1>
+        <p class="standfirst">{e.data.summary}</p>
+      </header>
+
+      <dl class="facts">
+        {e.data.time && <div><dt class="sc">Time</dt><dd>{e.data.time}</dd></div>}
+        <div><dt class="sc">Venue</dt><dd>{e.data.venue}</dd></div>
+        <div><dt class="sc">Type</dt><dd>{e.data.kind}</dd></div>
+        {e.data.access && <div><dt class="sc">Open to</dt><dd>{e.data.access}</dd></div>}
+      </dl>
+
+      <div class="body prose">
+        <Content />
+        <div class="actions">
+          {isPast ? (
+            <p class="past">This event has passed. <a class="u on" href="/events/">See upcoming events</a></p>
+          ) : reg ? (
+            <a class="btn" href={reg}>Register</a>
+          ) : e.data.access ? null : (
+            <p class="past">Registration details placeholder.</p>
+          )}
+        </div>
+      </div>
+    </article>
+  </div>
+  </div>
+</Base>
+
+<style>
+  .ev { padding-block: var(--space-5) var(--space-6); row-gap: var(--space-5); }
+  .crumb { grid-column: 1 / -1; color: var(--ink-2); }
+  .head { grid-column: 1 / 10; }
+  .when { display: block; color: var(--ink-2); margin-bottom: var(--space-2); }
+  .nb { white-space: nowrap; }
+  .head .standfirst { margin-top: var(--space-3); color: var(--ink-2); }
+  .facts { grid-column: 1 / 4; border-top: 1px solid var(--rule-strong); align-self: start; }
+  .facts div { padding-block: 12px; border-bottom: 1px solid var(--rule); }
+  .facts dt { color: var(--ink-2); font-size: 1rem; }
+  .body { grid-column: 5 / 11; }
+  .body :global(p + p) { margin-top: 1em; }
+  .actions { margin-top: var(--space-4); }
+  .past { color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .head, .facts, .body { grid-column: 1 / -1; }
+    .ev { row-gap: var(--space-4); }
+  }
+</style>

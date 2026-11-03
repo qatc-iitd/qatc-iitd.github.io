@@ -1,0 +1,21 @@
+# Resources. Placeholders until the club supplies the list.
+# 'section' groups entries on the page; section order is set by resourceSections in src/lib/site.ts. 'order' sorts within a section.
+# Optional: kind (Book, Course, Problem set...), url (makes the title a link).
+- id: placeholder-1
+  title: "Resource title placeholder"
+  section: "Section placeholder"
+  kind: "Type placeholder"
+  note: "One-line description placeholder."
+  order: 1
+- id: placeholder-2
+  title: "Resource title placeholder"
+  section: "Section placeholder"
+  kind: "Type placeholder"
+  note: "One-line description placeholder."
+  order: 2
+- id: placeholder-3
+  title: "Resource title placeholder"
+  section: "Section placeholder"
+  kind: "Type placeholder"
+  note: "One-line description placeholder."
+  order: 3
