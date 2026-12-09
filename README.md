@@ -42,7 +42,7 @@ npm run og-card
 
 ## Edit content
 
-Some of these still hold placeholders (coordinator names, the join link, resources, page intros).
+Some of these still hold placeholders (the join link, resources, page intros).
 
 | What | Where |
 |---|---|

@@ -17,7 +17,7 @@ export const site = {
 export const real = (url?: string) => (url && url !== "#" ? url : undefined);
 
 // Order of groups on the Team page. Groups not listed here follow, in file order.
-export const teamGroups = ["Coordinators", "Faculty advisor"];
+export const teamGroups = ["Leadership", "Coordinators", "Faculty advisor"];
 
 // Order of sections on the Resources page. Sections not listed here follow.
 export const resourceSections: string[] = [];

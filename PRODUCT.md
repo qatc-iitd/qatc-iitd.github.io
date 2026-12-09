@@ -29,7 +29,7 @@ Its distinct domain (from the club's October 2026 formation proposal): the mathe
 ## Operating Context
 
 - **Club activities:** sessions and workshops (Breaking Into Quant done; guest lectures and hands-on workshops planned); competitions (QuantStorm 2026 co-organised, "Think Beyond O(n²)" in progress, Global Market Making Games participation); the Research Team (strategies, microstructure, options and volatility, ML for markets; peer reviews, mentorship across batches); Winter of Quant (planned flagship project programme).
-- **Structure:** faculty advisor Prof. Neeraj Joshi (Department of Mathematics); Overall Coordinator plus coordinators for Competitions & Events, Research Team, Education, and Outreach, Sponsorship & Operations. Coordinator names not yet provided.
+- **Structure:** faculty advisor Prof. Neeraj Joshi (Department of Mathematics); Overall Coordinator, Co-Overall Coordinator and Panel; then two coordinators for each of four verticals: Education, Competitions & Events, Research, and Outreach, Sponsorship & Operations. Names supplied 2026-12-09, in src/data/team.yaml.
 - **Recruitment:** open to all departments, years and programmes, no finance background needed. The Research Team recruits via a form, then an interview for shortlisted candidates.
 - **Primary next step:** come to an event. Events are the entry point for newcomers, so upcoming events must always be easy to find.
 - **Content changes:** events, projects, and the team roster turn over through the year and with each academic cohort.
@@ -63,7 +63,7 @@ In the project:
 
 - Sponsor logos (public/sponsors/): official SVGs taken from janestreet.com, optiver.com and qube-rt.com on 2026-10-26, shown in white via CSS.
 
-Confirmed to exist, not yet in the project: real event photos, coordinator names.
+Confirmed to exist, not yet in the project: real event photos.
 
 Not provided, so do not fabricate: member counts, alumni placements, testimonials, or quotes. The QuantStorm winner is named in the proposal but kept off the site unless the user asks. Placeholder slots for these must be clearly marked as placeholders, never filled with invented numbers or names.
 
