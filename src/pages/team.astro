@@ -9,6 +9,12 @@ const team = await getCollection("team");
 const groups: string[] = teamGroups.filter((g) => team.some((m) => m.data.group === g));
 for (const m of team) if (!groups.includes(m.data.group)) groups.push(m.data.group);
 const members = (g: string) => team.filter((m) => m.data.group === g).sort((a, b) => a.data.order - b.data.order);
+// People who share a role in a group (a vertical's coordinators) share one row, names stacked.
+const rows = (g: string) => {
+  const byRole = new Map<string, typeof team>();
+  for (const m of members(g)) byRole.set(m.data.role, [...(byRole.get(m.data.role) ?? []), m]);
+  return [...byRole];
+};
 ---
 <Base title="Team" description="The students who run the Quantitative & Algorithmic Trading Club, IIT Delhi.">
   <div class="band">
@@ -16,7 +22,7 @@ const members = (g: string) => team.filter((m) => m.data.group === g).sort((a, b
   <div class="wrap">
     <header class="page-head grid">
       <h1 class="display-l">Team</h1>
-      <p class="standfirst">QATC is student-led. Each coordinator runs one part of the club, with guidance from our faculty advisor.</p>
+      <p class="standfirst">QATC is student-led. Two coordinators run each of the club's four verticals, with guidance from our faculty advisor.</p>
     </header>
   </div>
   </div>
@@ -26,12 +32,16 @@ const members = (g: string) => team.filter((m) => m.data.group === g).sort((a, b
       <div class="wrap grid">
         <h2 id={`g${i}`} class="hang display-m">{g}</h2>
         <ul class="body people">
-          {members(g).map((m) => (
+          {rows(g).map(([role, people]) => (
             <li>
-              <p class="role sc">{m.data.role}</p>
+              <p class="role sc">{role}</p>
               <div>
-                <p class="name">{real(m.data.linkedin) ? <a class="u" href={m.data.linkedin}>{m.data.name}</a> : m.data.name}</p>
-                {m.data.affiliation && <p class="aff">{m.data.affiliation}</p>}
+                {people.map((m) => (
+                  <>
+                    <p class="name">{real(m.data.linkedin) ? <a class="u" href={m.data.linkedin}>{m.data.name}</a> : m.data.name}</p>
+                    {m.data.affiliation && <p class="aff">{m.data.affiliation}</p>}
+                  </>
+                ))}
               </div>
             </li>
           ))}

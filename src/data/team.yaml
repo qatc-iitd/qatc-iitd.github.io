@@ -1,33 +1,64 @@
-# Team list. Replace "Name placeholder" with each person's name; add linkedin: "https://..." to link a name.
+# Team list. Add linkedin: "https://..." to a person to link their name.
 # Group order on the page is set by teamGroups in src/lib/site.ts; 'order' sets the order within a group.
+# People in the same group with the same role share one row (e.g. a vertical's two coordinators).
+- id: overall
+  name: "Vishwas Middha"
+  role: "Overall Coordinator"
+  group: "Leadership"
+  order: 1
+- id: co-overall
+  name: "Harpreet Singh"
+  role: "Co-Overall Coordinator"
+  group: "Leadership"
+  order: 2
+- id: panel
+  name: "Mahesh Pareek"
+  role: "Panel"
+  group: "Leadership"
+  order: 3
+- id: education-1
+  name: "Arjav Jain"
+  role: "Education"
+  group: "Coordinators"
+  order: 1
+- id: education-2
+  name: "Vinayak Gupta"
+  role: "Education"
+  group: "Coordinators"
+  order: 2
+- id: competitions-1
+  name: "Tanay Kakliya"
+  role: "Competitions & Events"
+  group: "Coordinators"
+  order: 3
+- id: competitions-2
+  name: "Amalesh Ghate"
+  role: "Competitions & Events"
+  group: "Coordinators"
+  order: 4
+- id: research-1
+  name: "Aradhya Agrawal"
+  role: "Research"
+  group: "Coordinators"
+  order: 5
+- id: research-2
+  name: "Asmit Karmakar"
+  role: "Research"
+  group: "Coordinators"
+  order: 6
+- id: outreach-1
+  name: "Nehal Bansal"
+  role: "Outreach, Sponsorship & Operations"
+  group: "Coordinators"
+  order: 7
+- id: outreach-2
+  name: "Yash Bughani"
+  role: "Outreach, Sponsorship & Operations"
+  group: "Coordinators"
+  order: 8
 - id: faculty-advisor
   name: "Prof. Neeraj Joshi"
   role: "Faculty Advisor"
   affiliation: "Department of Mathematics"
   group: "Faculty advisor"
   order: 1
-- id: overall
-  name: "Name placeholder"
-  role: "Overall Coordinator"
-  group: "Coordinators"
-  order: 1
-- id: competitions
-  name: "Name placeholder"
-  role: "Coordinator, Competitions & Events"
-  group: "Coordinators"
-  order: 2
-- id: research
-  name: "Name placeholder"
-  role: "Coordinator, Research Team"
-  group: "Coordinators"
-  order: 3
-- id: education
-  name: "Name placeholder"
-  role: "Coordinator, Education"
-  group: "Coordinators"
-  order: 4
-- id: outreach
-  name: "Name placeholder"
-  role: "Coordinator, Outreach, Sponsorship & Operations"
-  group: "Coordinators"
-  order: 5
